@@ -583,7 +583,7 @@ function ProductPreview() {
               flex: 1, margin: "0 48px", padding: "4px 12px",
               background: "rgba(255,255,255,0.04)", borderRadius: 6,
               fontFamily: font.mono, fontSize: 11, color: C.textMuted, textAlign: "center",
-            }}>app.vanamd.com</div>
+            }}>knowledge.yourcompany.com</div>
           </div>
 
           {/* Mock layout */}
