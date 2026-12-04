@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Your Wiki Is a Camera Roll &mdash; VanaMD</title>
+<meta name="description" content="The same dynamics that turned your camera roll into 14,000 unsorted photos are about to hit your knowledge base. Here's why &mdash; and what would have to change." />
+<meta property="og:title" content="Your Wiki Is a Camera Roll" />
+<meta property="og:description" content="The same dynamics that turned your camera roll into 14,000 unsorted photos are about to hit your knowledge base." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanamd.com/blog/your-wiki-is-a-camera-roll/" />
+<meta name="theme-color" content="#06090F" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#06090F; --bg-w:#0B1018; --bg-c:#0F151F;
+    --tx:#E8ECF1; --tx-s:#94A3B8; --tx-t:#64748B; --tx-d:#475569; --tx-faint:#2A3447;
+    --tl:#4ECDC4; --tl-s:rgba(78,205,196,0.10); --tl-b:rgba(78,205,196,0.28);
+    --bdr:rgba(255,255,255,0.06); --bdr-h:rgba(255,255,255,0.12);
+    --sf:"Instrument Serif",Georgia,serif;
+    --sn:"DM Sans",-apple-system,system-ui,sans-serif;
+    --mn:"JetBrains Mono","SF Mono",monospace;
+    --mw:1080px;
+    --py:clamp(80px,12vw,140px);
+    --px:clamp(24px,5vw,60px);
+  }
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{background:var(--bg);color:var(--tx);font-family:var(--sn);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.028) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+  ::selection{background:rgba(78,205,196,0.20);color:var(--tl)}
+
+  /* Editorial typography — dramatic scale */
+  h1,h2,h3{font-family:var(--sf);font-weight:400;color:var(--tx);letter-spacing:-0.015em;line-height:1.1}
+  h1{font-size:clamp(46px,6.6vw,76px);line-height:1.05}
+  h2{font-size:clamp(30px,4.2vw,48px);line-height:1.15;letter-spacing:-0.02em}
+  h3{font-size:clamp(20px,2.4vw,26px);line-height:1.3}
+  p{max-width:660px}
+  em{font-family:var(--sf);font-style:italic;color:var(--tx);font-size:1.04em}
+  strong{font-weight:600;color:var(--tx)}
+  a{color:var(--tl);text-decoration:none;border-bottom:1px solid var(--tl-b);transition:border-color .2s}
+  a:hover{border-color:var(--tl)}
+
+  /* Labels */
+  .ey{font-family:var(--mn);font-size:12px;letter-spacing:0.14em;color:var(--tl);text-transform:uppercase;font-weight:500;margin-bottom:36px;display:block}
+  .src{font-family:var(--mn);font-size:10.5px;letter-spacing:0.08em;color:var(--tx-d);text-transform:uppercase;margin-top:24px;display:block}
+
+  /* Section primitives */
+  section{max-width:var(--mw);margin:0 auto;padding:var(--py) var(--px);position:relative;z-index:1}
+  .dv{max-width:var(--mw);margin:0 auto;padding:0 var(--px);position:relative;z-index:1}
+  .dv::after{content:"";display:block;height:1px;background:var(--bdr)}
+
+  /* Reveal-on-scroll */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .rv.v{opacity:1;transform:translateY(0)}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* Nav */
+  nav.site{position:sticky;top:0;z-index:50;background:rgba(6,9,15,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--px)}
+  nav.site .brand{display:flex;align-items:center;gap:10px;color:var(--tx);font-family:var(--mn);font-size:14px;font-weight:600;letter-spacing:-0.02em;border:none}
+  nav.site .brand .mk{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#4ECDC4,#2AA89A);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--bg)}
+  nav.site .lks{display:flex;align-items:center;gap:28px}
+  nav.site .lks a{color:var(--tx-s);font-size:13px;font-family:var(--sn);border:none}
+  nav.site .lks a:hover{color:var(--tx)}
+  nav.site .lks a.cta{color:var(--tl);font-weight:500}
+  @media(max-width:640px){nav.site .lks a:not(.cta){display:none}}
+
+  /* Hero */
+  .hero{padding-top:120px;padding-bottom:96px}
+  .hero h1{margin-bottom:32px;max-width:920px}
+  .hero h1 em{color:var(--tl);font-style:italic}
+  .hero .lede{font-family:var(--sf);font-style:italic;font-size:clamp(20px,2.4vw,26px);line-height:1.5;color:var(--tx-s);max-width:680px;margin-bottom:56px}
+  .hero .byline{font-family:var(--mn);font-size:12px;letter-spacing:0.08em;color:var(--tx-d);text-transform:uppercase}
+  .hero .byline strong{color:var(--tx-s);font-weight:500}
+
+  /* Body prose */
+  .prose p{font-size:17px;line-height:1.78;color:var(--tx-s);margin-bottom:26px}
+  .prose .lead{font-size:20px;line-height:1.65;color:var(--tx);margin-bottom:36px}
+  .prose strong{color:var(--tx)}
+  .prose em{color:var(--tx)}
+
+  /* Pull quote */
+  .pq{font-family:var(--sf);font-size:clamp(28px,3.6vw,42px);font-style:italic;font-weight:400;line-height:1.32;color:var(--tx);max-width:820px;padding:56px 0}
+  .pq em{color:var(--tl)}
+  .pq.center{text-align:center;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:72px 24px;margin:0 auto;max-width:880px}
+
+  /* ─── PRIMITIVE: identical-dots opening ─── */
+  .pair-wrap{margin:48px 0 24px;position:relative}
+  .pair-rail{position:relative;height:280px}
+  .pair-rail .baseline{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,0.08);transform:translateY(-0.5px)}
+  .pair-rail .pdot{position:absolute;top:50%;width:18px;height:18px;background:var(--tx-s);border-radius:50%;transform:translate(-50%,-50%);transition:transform .3s}
+  .pair-rail .pdot:hover{transform:translate(-50%,-50%) scale(1.15);background:var(--tx)}
+  .pair-rail .plabel{position:absolute;font-size:13px;line-height:1.4;width:140px;text-align:center;transform:translateX(-50%)}
+  .pair-rail .plabel.above{bottom:calc(50% + 22px);font-family:var(--sf);font-style:italic;color:var(--tx);font-size:14px}
+  .pair-rail .plabel.below{top:calc(50% + 22px);font-family:var(--mn);font-size:10px;letter-spacing:0.06em;color:var(--tx-d);text-transform:uppercase;line-height:1.5}
+  .pair-rail .plabel .leader{display:block;width:1px;height:14px;background:var(--tx-faint);margin:4px auto 0}
+  .pair-rail .plabel.below .leader{margin:0 auto 4px}
+  .pair-cap{font-family:var(--mn);font-size:11px;color:var(--tx-t);letter-spacing:0.1em;text-transform:uppercase;text-align:center;margin-top:8px}
+
+  /* ─── PRIMITIVE: three-box era timeline ─── */
+  .eras{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:20px;margin:56px 0 24px;align-items:stretch}
+  @media(max-width:820px){.eras{grid-template-columns:1fr}}
+  .era{position:relative;padding:28px 24px 24px}
+  .era + .era{border-left:1px solid var(--bdr)}
+  @media(max-width:820px){.era + .era{border-left:none;border-top:1px solid var(--bdr)}}
+  .era .stage{font-family:var(--mn);font-size:11px;letter-spacing:0.12em;color:var(--tx-d);text-transform:uppercase;margin-bottom:8px}
+  .era .yr{font-family:var(--sf);font-size:34px;letter-spacing:-0.02em;color:var(--tx);margin-bottom:6px;line-height:1}
+  .era .vol{font-family:var(--mn);font-size:12px;letter-spacing:0.04em;color:var(--tl);margin-bottom:24px}
+  .era .field{position:relative;height:200px;margin-bottom:24px;overflow:hidden}
+  .era .field.f24,.era .field.f200{height:180px}
+  .era .field.fmass{height:240px}
+  .era .field .dot{position:absolute;width:6px;height:6px;background:var(--tx-s);border-radius:50%;transform:translate(-50%,-50%);opacity:0.85}
+  .era .field .dot.dim{opacity:0.32;background:var(--tx-t)}
+  .era .field .dot.lost{opacity:0.18}
+  .era .field .fade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(180deg,transparent 0%,var(--bg) 92%);pointer-events:none}
+  .era .field .overflow-tag{position:absolute;right:8px;bottom:6px;font-family:var(--mn);font-size:10px;color:var(--tx-d);letter-spacing:0.06em}
+  .era .cost-rail{margin-top:18px;padding-top:14px;border-top:1px dashed var(--bdr)}
+  .era .cost-rail .rail-label{font-family:var(--mn);font-size:9px;letter-spacing:0.1em;color:var(--tx-d);text-transform:uppercase;margin-bottom:6px}
+  .era .cost-rail .rail{height:4px;background:var(--bdr);border-radius:2px;position:relative;overflow:hidden}
+  .era .cost-rail .rail .fill{position:absolute;left:0;top:0;bottom:0;background:var(--tx-s);border-radius:2px}
+  .era .cost-rail .rail .fill.tl{background:var(--tl);opacity:0.5}
+  .era .cost-rail .cost-num{font-family:var(--mn);font-size:13px;color:var(--tx);margin-top:8px;font-weight:500}
+  .era .cap{font-size:13px;line-height:1.55;color:var(--tx-s);margin-top:18px}
+  .era .cap strong{color:var(--tx);font-weight:500}
+
+  /* ─── PRIMITIVE: ROT stat wall ─── */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);margin:48px 0}
+  @media(max-width:780px){.stats{grid-template-columns:1fr}}
+  .stat{padding:44px 32px;background:var(--bg)}
+  .stat .num{font-family:var(--mn);font-size:clamp(48px,6vw,72px);font-weight:500;color:var(--tx);letter-spacing:-0.04em;line-height:1;margin-bottom:18px}
+  .stat .num .unit{font-size:0.42em;color:var(--tx-s);font-weight:400;letter-spacing:0;margin-left:4px}
+  .stat .num.tl{color:var(--tl)}
+  .stat .ctx{font-size:15px;line-height:1.55;color:var(--tx-s);max-width:240px}
+  .stat .source{font-family:var(--mn);font-size:10px;color:var(--tx-d);letter-spacing:0.06em;text-transform:uppercase;margin-top:16px}
+
+  /* ─── PRIMITIVE: discipline trap (one big bar) ─── */
+  .trap-wrap{margin:56px 0 24px;position:relative}
+  .trap-wrap .trap-bar{position:relative;height:160px;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px;overflow:hidden}
+  .trap-wrap .trap-bar .dot{position:absolute;width:4px;height:4px;background:var(--tx-s);border-radius:50%;opacity:0.75;transform:translate(-50%,-50%)}
+  .trap-wrap .trap-bar .dot.dim{opacity:0.3}
+  .trap-wrap .fav-zone{position:absolute;left:0;top:0;bottom:0;width:8.5%;background:rgba(78,205,196,0.05);border-right:1px dashed var(--tl-b)}
+  .trap-wrap .fav-callout{position:absolute;left:0;top:-46px;font-family:var(--mn);font-size:10.5px;color:var(--tl);letter-spacing:0.06em;text-transform:uppercase;line-height:1.5}
+  .trap-wrap .fav-callout .leader{display:block;width:1px;height:18px;background:var(--tl-b);margin:6px 0 0 6px}
+  .trap-wrap .total-callout{position:absolute;right:0;bottom:-44px;font-family:var(--mn);font-size:10.5px;color:var(--tx-d);letter-spacing:0.06em;text-transform:uppercase;text-align:right;line-height:1.5}
+  .trap-wrap .total-callout strong{display:block;color:var(--tx);font-size:14px;letter-spacing:-0.01em;margin-bottom:2px;font-weight:500}
+  .trap-wrap .total-callout .leader{display:block;width:1px;height:18px;background:var(--bdr);margin:0 6px 6px auto}
+
+  /* ─── PRIMITIVE: stratification diagram (glance layer) ─── */
+  .strata-wrap{margin:56px 0 24px}
+  .strata{position:relative;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px;overflow:hidden}
+  .strata .top-stratum{position:relative;height:84px;border-bottom:1px solid var(--bdr);background:rgba(78,205,196,0.03)}
+  .strata .top-stratum .dot{position:absolute;top:50%;width:10px;height:10px;background:var(--tl);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(78,205,196,0.12)}
+  .strata .top-stratum .label{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--sn);font-size:11px;color:var(--tx);white-space:nowrap}
+  .strata .bottom-stratum{position:relative;height:240px}
+  .strata .bottom-stratum .dot{position:absolute;width:3px;height:3px;background:var(--tx-s);border-radius:50%;opacity:0.3;transform:translate(-50%,-50%)}
+  .strata-labels{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+  @media(max-width:680px){.strata-labels{grid-template-columns:1fr;gap:16px}}
+  .strata-labels .lab{position:relative;padding-left:16px}
+  .strata-labels .lab::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--tl)}
+  .strata-labels .lab.archive::before{background:var(--tx-s);opacity:0.4}
+  .strata-labels .lab .heading{font-family:var(--mn);font-size:10.5px;color:var(--tl);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;font-weight:500}
+  .strata-labels .lab.archive .heading{color:var(--tx-t)}
+  .strata-labels .lab p{font-size:13px;line-height:1.55;color:var(--tx-s);max-width:320px}
+
+  /* ─── PRIMITIVE: four-tier durability timelines ─── */
+  .tiers{margin:56px 0 24px;display:flex;flex-direction:column;gap:0}
+  .tier{display:grid;grid-template-columns:160px 1fr 200px;align-items:center;gap:32px;padding:32px 0;border-bottom:1px solid var(--bdr)}
+  .tier:last-child{border-bottom:none}
+  @media(max-width:780px){.tier{grid-template-columns:1fr;gap:16px}}
+  .tier .t-meta{}
+  .tier .t-meta .name{font-family:var(--mn);font-size:11px;letter-spacing:0.14em;color:var(--tl);text-transform:uppercase;font-weight:500;margin-bottom:6px}
+  .tier .t-meta .eg{font-family:var(--sf);font-size:22px;line-height:1.2;color:var(--tx)}
+  .tier .t-curve{position:relative;height:96px}
+  .tier .t-curve svg{width:100%;height:100%;display:block}
+  .tier .t-curve .now-marker{position:absolute;left:10%;top:8px;bottom:24px;width:1px;background:var(--tl-b);z-index:1}
+  .tier .t-curve .now-marker::before{content:"NOW";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-family:var(--mn);font-size:9px;color:var(--tl);letter-spacing:0.12em;background:var(--bg);padding:0 4px}
+  .tier .t-curve .time-axis{position:absolute;left:8%;right:0;bottom:6px;display:flex;justify-content:space-between;font-family:var(--mn);font-size:9px;color:var(--tx-d);letter-spacing:0.06em;text-transform:uppercase}
+  .tier .t-desc{font-size:13px;line-height:1.55;color:var(--tx-s)}
+
+  /* ─── PRIMITIVE: cascade ─── */
+  .cascade{margin:56px 0 24px;padding:40px 32px;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px;position:relative}
+  .cascade .trigger-line{display:flex;align-items:center;gap:14px;margin-bottom:32px}
+  .cascade .trigger{font-family:var(--mn);font-size:11px;color:var(--tl);letter-spacing:0.1em;text-transform:uppercase;font-weight:500}
+  .cascade .trigger .dot{display:inline-block;width:8px;height:8px;background:var(--tl);border-radius:50%;margin-right:10px;vertical-align:middle;animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.9)}}
+  .cascade .trigger-cap{flex:1;height:1px;background:linear-gradient(90deg,var(--tl) 0%,var(--bdr) 100%)}
+  .cascade-levels{display:flex;flex-direction:column;gap:0}
+  .casc-level{position:relative;padding:16px 0;display:grid;grid-template-columns:160px 1fr 60px;gap:24px;align-items:center;border-bottom:1px solid var(--bdr)}
+  .casc-level:last-child{border-bottom:none}
+  @media(max-width:680px){.casc-level{grid-template-columns:140px 1fr;gap:14px}.casc-level .timing{display:none}}
+  .casc-level .nm{}
+  .casc-level .nm .lvl{font-family:var(--mn);font-size:9px;color:var(--tx-d);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:4px}
+  .casc-level .nm .nm-name{font-family:var(--sf);font-size:18px;color:var(--tx);line-height:1.2}
+  .casc-level .track{position:relative;height:24px}
+  .casc-level .track .rail{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--bdr);transform:translateY(-0.5px)}
+  .casc-level .track .pulse-bar{position:absolute;left:0;top:50%;height:2px;background:var(--tl);width:0;transform:translateY(-1px);box-shadow:0 0 12px var(--tl);border-radius:1px}
+  .casc-level .track .pulse-bar.active{animation:pulseBar 4.5s ease-out infinite}
+  .casc-level[data-step="0"] .track .pulse-bar.active{animation-delay:0s}
+  .casc-level[data-step="1"] .track .pulse-bar.active{animation-delay:0.45s}
+  .casc-level[data-step="2"] .track .pulse-bar.active{animation-delay:0.9s}
+  .casc-level[data-step="3"] .track .pulse-bar.active{animation-delay:1.35s}
+  .casc-level[data-step="4"] .track .pulse-bar.active{animation-delay:1.8s}
+  @keyframes pulseBar{0%{width:0;opacity:1}30%{width:100%;opacity:1}55%{opacity:1}100%{width:100%;opacity:0.25}}
+  .casc-level .timing{font-family:var(--mn);font-size:10px;color:var(--tx-d);letter-spacing:0.06em;text-transform:uppercase;text-align:right}
+
+  /* ─── Closing ─── */
+  .closing-block{text-align:center;max-width:860px;margin:0 auto;padding:60px 24px}
+  .closing-block h2{margin-bottom:32px;font-size:clamp(28px,3.8vw,46px);line-height:1.2}
+  .closing-block h2 em{color:var(--tl)}
+  .closing-block .c-tag{font-size:17px;color:var(--tx-s);line-height:1.7;max-width:680px;margin:0 auto 40px}
+  .closing-block .c-cta{display:inline-block;font-family:var(--mn);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--tl);border:1px solid var(--tl-b);padding:14px 28px;border-radius:4px;transition:all .2s}
+  .closing-block .c-cta:hover{background:var(--tl-s);border-color:var(--tl)}
+
+  /* Footer */
+  footer{padding:32px var(--px) 60px;border-top:1px solid var(--bdr);text-align:center;position:relative;z-index:1;max-width:var(--mw);margin:0 auto}
+  footer p{font-family:var(--mn);font-size:11px;color:var(--tx-d);letter-spacing:0.04em;max-width:none;margin-bottom:6px}
+
+  /* Section spacing */
+  .section-head{margin-bottom:32px;max-width:760px}
+  .section-head h2{margin-bottom:20px}
+  .section-head .deck{font-family:var(--sf);font-size:clamp(18px,2.2vw,22px);font-style:italic;color:var(--tx-s);line-height:1.5;max-width:640px}
+</style>
+</head>
+<body>
+
+<nav class="site">
+  <a href="/" class="brand"><span class="mk">V</span>VanaMD</a>
+  <div class="lks">
+    <a href="/blog">Blog</a>
+    <a href="/">Product</a>
+    <a href="/#follow" class="cta">Follow the Build</a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <span class="ey rv">Essay · 12 min read</span>
+  <h1 class="rv">Your wiki is a <em>camera roll.</em></h1>
+  <p class="lede rv">The same dynamics that turned your camera roll into 14,000 unsorted photos are about to hit your knowledge base. Here's why &mdash; and what would have to change.</p>
+  <p class="byline rv"><strong>Matt Rathbun</strong> &nbsp;·&nbsp; March 2026</p>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ OPENING — IDENTICAL DOTS ══════════════ -->
+<section>
+  <div class="prose">
+    <p class="lead rv">Right now, in your phone, there's a photo of someone you love next to a screenshot of a Wi-Fi password from a hotel you'll never visit again. They're stored the same way. They take up the same space. If you search "August 2024," they show up side by side.</p>
+  </div>
+
+  <div class="pair-wrap rv" aria-label="Eight identical dots representing photo gallery items with treasured and trivial content interleaved">
+    <div class="pair-rail" id="pairRail">
+      <div class="baseline"></div>
+      <!-- 8 dots evenly spaced from 8% to 92% -->
+      <div class="pdot" style="left:8%"></div>
+      <div class="pdot" style="left:20%"></div>
+      <div class="pdot" style="left:32%"></div>
+      <div class="pdot" style="left:44%"></div>
+      <div class="pdot" style="left:56%"></div>
+      <div class="pdot" style="left:68%"></div>
+      <div class="pdot" style="left:80%"></div>
+      <div class="pdot" style="left:92%"></div>
+
+      <!-- Labels above: treasured (italic serif) -->
+      <div class="plabel above" style="left:8%">Her face when she said yes<span class="leader"></span></div>
+      <div class="plabel above" style="left:32%">Sunset over Bayfield<span class="leader"></span></div>
+      <div class="plabel above" style="left:56%">First steps<span class="leader"></span></div>
+      <div class="plabel above" style="left:80%">The dog, the morning after<span class="leader"></span></div>
+
+      <!-- Labels below: utility (mono) -->
+      <div class="plabel below" style="left:20%"><span class="leader"></span>Wi-Fi password<br>Hotel-Guest</div>
+      <div class="plabel below" style="left:44%"><span class="leader"></span>Tracking #<br>Amazon</div>
+      <div class="plabel below" style="left:68%"><span class="leader"></span>Screenshot<br>of email</div>
+      <div class="plabel below" style="left:92%"><span class="leader"></span>Receipt<br>Walgreens</div>
+    </div>
+    <p class="pair-cap">Same storage · Same size · Same search results</p>
+  </div>
+
+  <div class="prose" style="margin-top:64px">
+    <p class="rv">Your phone doesn't know one of those is permanent and the other was useful for ninety seconds.</p>
+    <p class="rv"><em>Neither does your wiki.</em></p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ HOW WE GOT HERE — THREE ERAS ══════════════ -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">Origin story</span>
+    <h2>The constraint was the feature.</h2>
+    <p class="deck">Every era of capture solved a problem by introducing a friction. Every successor era removed it.</p>
+  </div>
+
+  <div class="prose">
+    <p class="rv">In 1999, a roll of Kodak Gold cost you 24 exposures. Each frame was roughly fifty cents &mdash; film, developing, prints. You composed the shot. You waited for the light. You pressed the shutter knowing that frame was spent whether the photo turned out or not.</p>
+    <p class="rv">Fifty cents and a finite roll meant you didn't photograph your parking spot. You didn't take eleven shots of the same angle to pick the best one later. <strong>The economics of film were a quality gate disguised as a limitation.</strong></p>
+    <p class="rv">Digital cameras lowered the barrier. Storage was cheap, the LCD preview was instant, you could take two hundred shots on a vacation instead of twenty. But there was still a natural pause in the system. You had to get the photos <em>off</em> the camera. Find the USB cable, plug into the laptop, open the import dialog. In a pre-cloud world, that ten-minute ritual was a moment of implicit curation. You'd skip the blurry ones. You'd drop the rest into a folder called "Beach Trip 2007" and move on.</p>
+    <p class="rv">Then the phone ate the camera, and the cloud ate the folder.</p>
+  </div>
+
+  <div class="eras rv">
+    <div class="era">
+      <p class="stage">Film era</p>
+      <p class="yr">1999</p>
+      <p class="vol">24 frames / roll</p>
+      <div class="field f24" id="field-1999"></div>
+      <div class="cost-rail">
+        <p class="rail-label">Marginal cost / photo</p>
+        <div class="rail"><div class="fill" style="width:100%"></div></div>
+        <p class="cost-num">≈ $0.50</p>
+      </div>
+      <p class="cap">Every frame deliberate. <strong>Friction at creation.</strong></p>
+    </div>
+    <div class="era">
+      <p class="stage">Digital era</p>
+      <p class="yr">2007</p>
+      <p class="vol">~200 / vacation</p>
+      <div class="field f200" id="field-2007"></div>
+      <div class="cost-rail">
+        <p class="rail-label">Marginal cost / photo</p>
+        <div class="rail"><div class="fill" style="width:18%"></div></div>
+        <p class="cost-num">≈ $0.001</p>
+      </div>
+      <p class="cap">USB transfer ritual. Glance + delete. <strong>Friction at archival.</strong></p>
+    </div>
+    <div class="era">
+      <p class="stage">Phone era</p>
+      <p class="yr">Today</p>
+      <p class="vol">14,000+ undifferentiated</p>
+      <div class="field fmass" id="field-today">
+        <div class="overflow-tag">+12,000 below the fold</div>
+      </div>
+      <div class="cost-rail">
+        <p class="rail-label">Marginal cost / photo</p>
+        <div class="rail"><div class="fill tl" style="width:0.5%"></div></div>
+        <p class="cost-num">≈ $0</p>
+      </div>
+      <p class="cap">Shutter = storage = archive. <strong>Zero gates. Zero curation.</strong></p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:24px">
+    <p class="rv">Suddenly the marginal cost of a photo was zero <em>and</em> there was no transfer step. The shutter, the storage, and the archive were the same device. Every photo you took was instantly, permanently, undifferentiatedly saved. A photo of your kid's first steps lived in the same infinite scroll as a screenshot of a tracking number you needed for forty-five minutes.</p>
+  </div>
+
+  <p class="pq rv">The volume didn't just increase. <em>The signal-to-noise ratio collapsed.</em></p>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ KNOWLEDGE PARALLEL — same shape ══════════════ -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">The parallel</span>
+    <h2>This is happening to everything your company knows.</h2>
+    <p class="deck">Knowledge management is following the same arc, about fifteen years behind.</p>
+  </div>
+
+  <div class="eras rv">
+    <div class="era">
+      <p class="stage">Filing cabinet</p>
+      <p class="yr">1985</p>
+      <p class="vol">Type. Print. File.</p>
+      <div class="field f24" id="field-1985"></div>
+      <div class="cost-rail">
+        <p class="rail-label">Cost to author one doc</p>
+        <div class="rail"><div class="fill" style="width:100%"></div></div>
+        <p class="cost-num">≈ 45 min</p>
+      </div>
+      <p class="cap">A memo had a cost. <strong>Friction at creation.</strong></p>
+    </div>
+    <div class="era">
+      <p class="stage">Wiki era</p>
+      <p class="yr">2010</p>
+      <p class="vol">Click. Type. Save.</p>
+      <div class="field f200" id="field-2010"></div>
+      <div class="cost-rail">
+        <p class="rail-label">Cost to author one doc</p>
+        <div class="rail"><div class="fill" style="width:22%"></div></div>
+        <p class="cost-num">≈ 10 min</p>
+      </div>
+      <p class="cap">Ten minutes of setup. <strong>Friction at structure.</strong></p>
+    </div>
+    <div class="era">
+      <p class="stage">AI era</p>
+      <p class="yr">Now</p>
+      <p class="vol">Auto-generated. Per meeting. Per chat.</p>
+      <div class="field fmass" id="field-now">
+        <div class="overflow-tag">+thousands / week</div>
+      </div>
+      <div class="cost-rail">
+        <p class="rail-label">Cost to author one doc</p>
+        <div class="rail"><div class="fill tl" style="width:0.5%"></div></div>
+        <p class="cost-num">≈ 0</p>
+      </div>
+      <p class="cap">Transcripts. Summaries. Drafts. <strong>The transfer step is gone.</strong></p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:32px">
+    <p class="rv"><strong>The filing cabinet era was film.</strong> Creating a document had real friction &mdash; typing, printing, routing, filing. Nobody walked a memo to the filing room unless it mattered enough to justify the effort.</p>
+    <p class="rv"><strong>The wiki era was the digital camera.</strong> Creating documents became easy, but there was still friction. You had to choose a space, build a page, format it. Enough to make you pause and consider whether the thing was worth writing down.</p>
+    <p class="rv"><strong>The AI era is the phone.</strong> Meeting transcripts auto-generated. Status updates drafted from chat threads. Documentation written from a prompt. The marginal cost of creating a document is approaching zero, and the transfer step &mdash; the moment where a human decides whether this deserves to exist in the knowledge base &mdash; is disappearing.</p>
+    <p class="rv">The volume is about to explode. And just like your camera roll, the system has no concept of the difference between a compliance policy that will govern your company for the next decade and a meeting summary that nobody will ever read again.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ ROT — STATS ══════════════ -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">The industry has a name for this</span>
+    <h2>R<span style="color:var(--tx-t)">edundant.</span> O<span style="color:var(--tx-t)">utdated.</span> T<span style="color:var(--tx-t)">rivial.</span></h2>
+  </div>
+
+  <div class="stats rv">
+    <div class="stat">
+      <p class="num">2<span class="unit">% / mo</span></p>
+      <p class="ctx">Estimated rate at which enterprise data rots &mdash; outdated, redundant, or trivial.</p>
+      <p class="source">AIIM / Veritas industry estimates</p>
+    </div>
+    <div class="stat">
+      <p class="num">33<span class="unit">%</span></p>
+      <p class="ctx">Share of enterprise data that qualifies as ROT in any given quarter.</p>
+      <p class="source">Multiple industry studies, 2024</p>
+    </div>
+    <div class="stat">
+      <p class="num tl">0</p>
+      <p class="ctx">Mainstream knowledge tools that natively distinguish permanent from disposable.</p>
+      <p class="source">Confluence · Notion · SharePoint · Drive</p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:48px">
+    <p class="rv">But the acronym, clinical as it is, understates the problem. ROT isn't just clutter. It's an <em>erosion of trust.</em></p>
+    <p class="rv">Think about the last time you searched your company's wiki for a procedure. You found three pages with similar titles. One was from 2019. One was from 2022. One was a draft that was never finished. Which one is current? Which one reflects actual practice? You don't know. The system doesn't know. So you message a colleague and ask them. <strong>The wiki becomes a suggestion engine that you verify through human conversation, which defeats the entire purpose of having a wiki.</strong></p>
+    <p class="rv">Now add AI to this system. An AI agent that ingests your knowledge base doesn't check the "last updated" date and squint skeptically the way a human does. It treats the 2019 procedure with the same confidence as the 2025 one. It can't tell the difference between an active policy and an abandoned draft.</p>
+  </div>
+
+  <p class="pq center rv">The ROT doesn't just confuse humans anymore. <em>It poisons the machine.</em></p>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ DISCIPLINE TRAP — ONE BIG BAR ══════════════ -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">The discipline trap</span>
+    <h2>You could organize it. <em>You won't.</em></h2>
+    <p class="deck">Here's the thing your phone already knows about you: you have albums. When's the last time you used them?</p>
+  </div>
+
+  <div class="trap-wrap rv">
+    <div class="fav-callout">Favorites · 11 photos<br>last touched 2021<span class="leader"></span></div>
+    <div class="trap-bar" id="trapBar">
+      <div class="fav-zone"></div>
+    </div>
+    <div class="total-callout"><span class="leader"></span><strong>14,247 photos total</strong>14,186 outside any album</div>
+  </div>
+
+  <div class="prose" style="margin-top:64px">
+    <p class="rv">If you're like most people, you have a "Favorites" album with eleven photos in it from 2021 when you briefly tried to maintain it. You might have one vacation album that's half-complete. And then there's the undifferentiated stream of 14,000 images you scroll past every day.</p>
+    <p class="rv">The tools exist. The discipline doesn't. And it doesn't because <strong>curation is a separate chore from creation.</strong></p>
+    <p class="rv">Any task separate from the main workflow, with no immediate consequence for skipping it, will not get done at scale. This isn't a character flaw. It's a structural certainty. The behavioral economics are unforgiving: the future cost of disorganization is abstract, but the present effort of organizing is concrete. The degradation is so gradual you never hit a crisis point that forces action. You just slowly stop trusting the system.</p>
+    <p class="rv">Your wiki is exactly the same. You <em>could</em> archive old pages. You <em>could</em> set review dates. Every wiki has an "archive" button somewhere. Nobody clicks it. For exactly the same reasons nobody maintains their photo albums. The curation is disconnected from the creation, so the curation doesn't happen, so the ROT compounds quarter over quarter until people stop trusting the wiki &mdash; and then stop using it &mdash; and then the organization's knowledge reverts to what it was before the wiki existed: tribal, oral, locked in the heads of people who might leave.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ GLANCE LAYER — STRATA ══════════════ -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">The fix has a name</span>
+    <h2>The glance layer.</h2>
+    <p class="deck">Game designers figured this out decades ago. Nothing is destroyed. Everything is preserved. But the default view only shows what's currently alive.</p>
+  </div>
+
+  <div class="strata-wrap rv">
+    <div class="strata" id="strata">
+      <div class="top-stratum">
+        <div class="dot" style="left:14%"></div><div class="label" style="left:calc(14% + 18px)">Q3 roadmap</div>
+        <div class="dot" style="left:42%"></div><div class="label" style="left:calc(42% + 18px)">Active incident playbook</div>
+        <div class="dot" style="left:78%"></div><div class="label" style="left:calc(78% + 18px)">Current SOC 2 policy</div>
+      </div>
+      <div class="bottom-stratum" id="bottomStratum"></div>
+    </div>
+    <div class="strata-labels">
+      <div class="lab"><p class="heading">Glance — alive right now</p><p>A few documents. High prominence. What an agent should treat as authoritative.</p></div>
+      <div class="lab archive"><p class="heading">Archive — accessible on demand</p><p>Everything else, preserved and searchable. Not competing for attention. Not ingested as current.</p></div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:64px">
+    <p class="rv">In a well-designed game, information exists in layers. The HUD shows you what matters right now &mdash; health, ammo, your next objective. It's designed for a glance. You should never have to stop playing to understand it.</p>
+    <p class="rv">But the game has vastly more information than what's on the HUD. Your full inventory, your quest log, your character stats &mdash; all of that exists, all of it is accessible, but it lives behind a deliberate action. You press a button. You go looking for it because you need it.</p>
+    <p class="rv">Stephen Few, the pioneer of dashboard design, formalized this as <em>progressive disclosure.</em> Present essential data first, with supporting detail available on demand. The insight isn't about hiding information. It's about respecting the cognitive cost of attention.</p>
+    <p class="rv">When every document in your wiki looks the same &mdash; same font, same placement, same weight in search results &mdash; the critical and the trivial compete equally for attention, and attention is finite.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ DURABILITY TIERS ══════════════ -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">What the system needs</span>
+    <h2>Every document needs a concept of <em>durability.</em></h2>
+    <p class="deck">Not a filing category. An expectation about its future relevance.</p>
+  </div>
+
+  <div class="tiers rv">
+    <div class="tier">
+      <div class="t-meta">
+        <p class="name">Permanent</p>
+        <p class="eg">Architecture decisions</p>
+      </div>
+      <div class="t-curve">
+        <div class="now-marker"></div>
+        <svg viewBox="0 0 600 96" preserveAspectRatio="none">
+          <line x1="60" y1="36" x2="600" y2="36" stroke="#E8ECF1" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="60" cy="36" r="4" fill="#4ECDC4"/>
+          <line x1="588" y1="30" x2="600" y2="36" stroke="#E8ECF1" stroke-width="1.5"/>
+          <line x1="588" y1="42" x2="600" y2="36" stroke="#E8ECF1" stroke-width="1.5"/>
+        </svg>
+        <div class="time-axis"><span>created</span><span>→ indefinitely</span></div>
+      </div>
+      <p class="t-desc">Captures a decision and its reasoning. Stays valuable indefinitely.</p>
+    </div>
+    <div class="tier">
+      <div class="t-meta">
+        <p class="name">Seasonal</p>
+        <p class="eg">Quarterly roadmaps</p>
+      </div>
+      <div class="t-curve">
+        <div class="now-marker"></div>
+        <svg viewBox="0 0 600 96" preserveAspectRatio="none">
+          <path d="M 60,36 Q 90,8 130,8 L 220,8 Q 240,72 270,72 Q 300,72 320,8 L 410,8 Q 440,72 470,72 Q 500,72 520,8 L 600,8"
+                stroke="#E8ECF1" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="36" r="4" fill="#4ECDC4"/>
+          <circle cx="130" cy="8" r="2.5" fill="#E8ECF1"/>
+          <circle cx="320" cy="8" r="2.5" fill="#E8ECF1"/>
+          <circle cx="520" cy="8" r="2.5" fill="#E8ECF1"/>
+        </svg>
+        <div class="time-axis"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span></div>
+      </div>
+      <p class="t-desc">Authoritative for a defined period. Then superseded by the next.</p>
+    </div>
+    <div class="tier">
+      <div class="t-meta">
+        <p class="name">Working</p>
+        <p class="eg">Drafts &amp; designs</p>
+      </div>
+      <div class="t-curve">
+        <div class="now-marker"></div>
+        <svg viewBox="0 0 600 96" preserveAspectRatio="none">
+          <path d="M 60,72 L 150,18 L 320,18 L 360,18"
+                stroke="#E8ECF1" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Fork: graduated -->
+          <path d="M 360,18 L 430,18 L 600,18"
+                stroke="#E8ECF1" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <text x="500" y="12" font-family="JetBrains Mono" font-size="9" fill="#94A3B8" text-anchor="middle" letter-spacing="0.8">GRADUATED</text>
+          <!-- Fork: faded -->
+          <path d="M 360,18 L 430,72 L 600,80"
+                stroke="#94A3B8" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-dasharray="3 4" opacity="0.6"/>
+          <text x="500" y="78" font-family="JetBrains Mono" font-size="9" fill="#64748B" text-anchor="middle" letter-spacing="0.8">FADED</text>
+          <circle cx="60" cy="72" r="4" fill="#4ECDC4"/>
+          <circle cx="360" cy="18" r="3" fill="#E8ECF1"/>
+        </svg>
+        <div class="time-axis"><span>started</span><span>active</span><span>fork</span></div>
+      </div>
+      <p class="t-desc">Active while developed. Graduates to permanent &mdash; or fades.</p>
+    </div>
+    <div class="tier">
+      <div class="t-meta">
+        <p class="name">Ephemeral</p>
+        <p class="eg">Meeting summaries</p>
+      </div>
+      <div class="t-curve">
+        <div class="now-marker"></div>
+        <svg viewBox="0 0 600 96" preserveAspectRatio="none">
+          <path d="M 60,72 L 90,12 L 160,72 L 600,72"
+                stroke="#E8ECF1" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <line x1="160" y1="72" x2="600" y2="72" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.4"/>
+          <circle cx="60" cy="72" r="4" fill="#4ECDC4"/>
+          <circle cx="90" cy="12" r="3" fill="#E8ECF1"/>
+        </svg>
+        <div class="time-axis"><span>created</span><span>≈ 1 week</span></div>
+      </div>
+      <p class="t-desc">Useful for a week, maybe two. Then noise.</p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:32px">
+    <p class="rv">These aren't filing categories. They're <em>expectations about the future relevance of information.</em> Right now, no knowledge tool captures them. Every document is treated as equally permanent, equally current, equally prominent from the moment it's created until someone manually intervenes &mdash; which is never.</p>
+    <p class="rv">Critically, <strong>durability controls visibility, not existence.</strong> A document that fades from the glance layer isn't deleted. It's still in the archive. It's still in the version history. If you need it, you can find it. The same way you can open your game's quest log to review a completed quest, or scroll deep into your camera roll to find that photo from three years ago. But it's not competing for attention in the default view. It's not showing up alongside current documents in search. It's not being ingested by an AI agent as if it's still authoritative.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ EVENT CASCADE ══════════════ -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">The mechanism</span>
+    <h2>Transitions are event-driven, not calendar-driven.</h2>
+    <p class="deck">Time-based archiving is crude and wrong. What actually makes a document stale isn't the passage of time. It's a change in context.</p>
+  </div>
+
+  <div class="cascade rv" id="cascadeBlock">
+    <div class="trigger-line">
+      <span class="trigger"><span class="dot"></span>Regulation updated</span>
+      <span class="trigger-cap"></span>
+    </div>
+    <div class="cascade-levels">
+      <div class="casc-level" data-step="0">
+        <div class="nm"><p class="lvl">Layer 1 · Root</p><p class="nm-name">Policy</p></div>
+        <div class="track"><div class="rail"></div><div class="pulse-bar active"></div></div>
+        <div class="timing">t + 0</div>
+      </div>
+      <div class="casc-level" data-step="1">
+        <div class="nm"><p class="lvl">Layer 2 · Derived</p><p class="nm-name">Procedures</p></div>
+        <div class="track"><div class="rail"></div><div class="pulse-bar active"></div></div>
+        <div class="timing">+ propagate</div>
+      </div>
+      <div class="casc-level" data-step="2">
+        <div class="nm"><p class="lvl">Layer 3 · Derived</p><p class="nm-name">Runbooks</p></div>
+        <div class="track"><div class="rail"></div><div class="pulse-bar active"></div></div>
+        <div class="timing">+ propagate</div>
+      </div>
+      <div class="casc-level" data-step="3">
+        <div class="nm"><p class="lvl">Layer 4 · Derived</p><p class="nm-name">Training material</p></div>
+        <div class="track"><div class="rail"></div><div class="pulse-bar active"></div></div>
+        <div class="timing">+ propagate</div>
+      </div>
+      <div class="casc-level" data-step="4">
+        <div class="nm"><p class="lvl">Layer 5 · Derived</p><p class="nm-name">Knowledge ingest</p></div>
+        <div class="track"><div class="rail"></div><div class="pulse-bar active"></div></div>
+        <div class="timing">+ propagate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:32px">
+    <p class="rv">A Q1 roadmap becomes outdated when the Q2 roadmap is published. A runbook becomes unreliable when the service it describes is updated. A draft is fulfilled when it's formally approved and promoted. A policy needs review when the regulation it implements changes.</p>
+    <p class="rv">These are events, not dates. And they form dependency chains. One event at the root propagates through the entire knowledge graph.</p>
+    <p class="rv">No knowledge tool today does this. Not because it's technically impossible, but because no tool today models the <em>relationships between documents</em> as first-class objects. Links in a wiki are navigational &mdash; they help humans click from one page to another. They don't carry semantic weight. They could.</p>
+  </div>
+
+  <p class="pq rv">Curation can't be a separate chore. The only curation that works at scale is <em>curation embedded in the workflow itself.</em></p>
+
+  <div class="prose">
+    <p class="rv">What if the act of sharing a document also classified it? What if putting a document in a collection automatically set its expected lifespan? What if publishing a new version of a plan automatically marked the old version as superseded? What if the system noticed &mdash; without anyone asking &mdash; that a procedure references a policy that's been archived, and flagged it the way a compiler flags a broken import?</p>
+    <p class="rv">That's not curation as maintenance. <strong>That's curation as a byproduct of use.</strong> The album that builds itself &mdash; not because AI magically understands your intent, but because the system's architecture makes curation the path of least resistance rather than an additional chore.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- ══════════════ CLOSING ══════════════ -->
+<section>
+  <div class="closing-block">
+    <span class="ey rv" style="display:inline-block;margin-bottom:24px">The album your wiki actually needs</span>
+    <h2 class="rv">Ease of creation without lifecycle management is how you get a camera roll with 14,000 photos and <em>no albums.</em></h2>
+    <p class="c-tag rv">A system where nothing is special anymore because everything is treated the same. The next generation of knowledge tools won't just make it easy to write things down. They'll give you the glance layer your knowledge base has always been missing &mdash; a default view where what matters is what you see, and everything else is a search away, preserved but not competing for your attention.</p>
+    <a href="mailto:matt.rathbun@gmail.com" class="c-cta rv">If this resonates — let's talk →</a>
+  </div>
+</section>
+
+<footer>
+  <p>VanaMD &middot; Knowledge management built on Git for the AI era</p>
+  <p style="opacity:0.6">Matt Rathbun &middot; 2026</p>
+</footer>
+
+<script>
+  // ───── Generate dot fields for the era visualizations ─────
+  // Seeded PRNG so layouts are stable across reloads
+  function makePRNG(seed){
+    return function(){
+      seed = (seed * 9301 + 49297) % 233280;
+      return seed / 233280;
+    };
+  }
+
+  function fillField(id, count, opts){
+    const el = document.getElementById(id);
+    if(!el) return;
+    const rect = {w: 100, h: 100}; // percentages
+    const rand = makePRNG(opts.seed || 1);
+    // Layout strategy depends on count
+    if(count <= 30){
+      // Grid layout for 1999 era — neat, 6 columns
+      const cols = 6, rows = Math.ceil(count / cols);
+      for(let i = 0; i < count; i++){
+        const r = Math.floor(i / cols), c = i % cols;
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.left = ((c + 0.5) * (100/cols)) + '%';
+        dot.style.top = ((r + 0.5) * (100/rows)) + '%';
+        el.appendChild(dot);
+      }
+    } else if(count <= 250){
+      // Scattered but mostly orderly for 2007 era
+      const cols = 14, rows = Math.ceil(count / cols);
+      for(let i = 0; i < count; i++){
+        const r = Math.floor(i / cols), c = i % cols;
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        const jx = (rand() - 0.5) * 3;
+        const jy = (rand() - 0.5) * 3;
+        dot.style.left = ((c + 0.5) * (100/cols)) + jx + '%';
+        dot.style.top = ((r + 0.5) * (100/rows)) + jy + '%';
+        if(rand() < 0.1) dot.classList.add('dim');
+        el.appendChild(dot);
+      }
+    } else {
+      // Mass overflow for today's era — dense, random, fades at bottom
+      for(let i = 0; i < count; i++){
+        const dot = document.createElement('span');
+        dot.className = 'dot';
+        dot.style.left = (rand() * 100) + '%';
+        dot.style.top = (rand() * 100) + '%';
+        const r = rand();
+        if(r < 0.35) dot.classList.add('dim');
+        else if(r < 0.5) dot.classList.add('lost');
+        el.appendChild(dot);
+      }
+      const fade = document.createElement('div');
+      fade.className = 'fade';
+      el.appendChild(fade);
+    }
+  }
+
+  // Camera eras
+  fillField('field-1999', 24, {seed: 11});
+  fillField('field-2007', 180, {seed: 22});
+  fillField('field-today', 600, {seed: 33});
+  // Knowledge eras (same shape, different counts)
+  fillField('field-1985', 16, {seed: 44});
+  fillField('field-2010', 200, {seed: 55});
+  fillField('field-now', 600, {seed: 66});
+
+  // ───── Discipline trap bar ─────
+  (function fillTrap(){
+    const bar = document.getElementById('trapBar');
+    if(!bar) return;
+    const rand = makePRNG(99);
+    // Favorites zone: 11 dots in the left 8.5%
+    for(let i = 0; i < 11; i++){
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.left = (rand() * 7 + 0.8) + '%';
+      dot.style.top = (rand() * 88 + 6) + '%';
+      bar.appendChild(dot);
+    }
+    // Mass: ~480 dots across the rest
+    for(let i = 0; i < 480; i++){
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.left = (rand() * 90 + 9.5) + '%';
+      dot.style.top = (rand() * 92 + 4) + '%';
+      if(rand() < 0.45) dot.classList.add('dim');
+      bar.appendChild(dot);
+    }
+  })();
+
+  // ───── Stratification bottom layer ─────
+  (function fillStrata(){
+    const el = document.getElementById('bottomStratum');
+    if(!el) return;
+    const rand = makePRNG(123);
+    for(let i = 0; i < 420; i++){
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.left = (rand() * 100) + '%';
+      dot.style.top = (rand() * 100) + '%';
+      el.appendChild(dot);
+    }
+  })();
+
+  // ───── Reveal on scroll ─────
+  if('IntersectionObserver' in window){
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('v'); obs.unobserve(e.target); }
+      });
+    }, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+    document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+  } else {
+    document.querySelectorAll('.rv').forEach(el => el.classList.add('v'));
+  }
+
+  // ───── Cascade auto-play when in view ─────
+  (function cascadeAnim(){
+    const block = document.getElementById('cascadeBlock');
+    if(!block) return;
+    const bars = block.querySelectorAll('.pulse-bar');
+    let started = false;
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if(e.isIntersecting && !started){
+          started = true;
+          bars.forEach(b => b.classList.add('active'));
+        }
+      });
+    }, {threshold: 0.4});
+    obs.observe(block);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# VanaMD
+
+> Knowledge management built on Git for the AI era.
+
+VanaMD is a collaborative knowledge base built on Git versioning and Markdown. It brings the discipline that Git gives code — versioning, ownership, review workflows, structured format — to all organizational knowledge. Humans write in a rich editor; AI agents read the same Markdown files natively without conversion.
+
+Full content available at: https://vanamd.com/llms-full.txt
+
+## Links
+
+- [Product site](https://vanamd.com/)
+- [Blog](https://vanamd.com/blog/)
+- [GitHub](https://github.com/rathbunmatt/vanamd-dev)
+- [The Knowledge Substrate thesis](https://knowledge-substrate.com)
+
+## Essays
+
+- [What Your Search Results Are Actually Telling You](https://vanamd.com/blog/search-results/)
+- [Your Wiki Is a Camera Roll](https://vanamd.com/blog/your-wiki-is-a-camera-roll/)

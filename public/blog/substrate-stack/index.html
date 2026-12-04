@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Moving Knowledge Up the Substrate Stack — VanaMD</title>
+<meta name="description" content="Nate Jones scored documentation at 1 of 5 on his agent-substrate diagnostic. He's right. Here's what fixing that actually requires." />
+<meta property="og:title" content="Moving Knowledge Up the Substrate Stack" />
+<meta property="og:description" content="Nate Jones scored documentation at 1 of 5 on his agent-substrate diagnostic. He's right. Here's what fixing that actually requires." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://vanamd.com/blog/search-results/" />
+<meta name="theme-color" content="#06090F" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#06090F; --bg-w:#0B1018; --bg-c:#0F151F;
+    --tx:#E8ECF1; --tx-s:#94A3B8; --tx-t:#64748B; --tx-d:#475569; --tx-faint:#2A3447;
+    --tl:#4ECDC4; --tl-s:rgba(78,205,196,0.10); --tl-b:rgba(78,205,196,0.28);
+    --bdr:rgba(255,255,255,0.06); --bdr-h:rgba(255,255,255,0.12);
+    --sf:"Instrument Serif",Georgia,serif;
+    --sn:"DM Sans",-apple-system,system-ui,sans-serif;
+    --mn:"JetBrains Mono","SF Mono",monospace;
+    --mw:1080px;
+    --py:clamp(80px,12vw,140px);
+    --px:clamp(24px,5vw,60px);
+  }
+  html{scroll-behavior:smooth;background:var(--bg)}
+  body{background:var(--bg);color:var(--tx);font-family:var(--sn);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.028) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+  ::selection{background:rgba(78,205,196,0.20);color:var(--tl)}
+
+  h1,h2,h3{font-family:var(--sf);font-weight:400;color:var(--tx);letter-spacing:-0.015em;line-height:1.1}
+  h1{font-size:clamp(46px,6.6vw,76px);line-height:1.05}
+  h2{font-size:clamp(30px,4.2vw,48px);line-height:1.15;letter-spacing:-0.02em}
+  h3{font-size:clamp(20px,2.4vw,26px);line-height:1.3}
+  p{max-width:660px}
+  em{font-family:var(--sf);font-style:italic;color:var(--tx);font-size:1.04em}
+  strong{font-weight:600;color:var(--tx)}
+  a{color:var(--tl);text-decoration:none;border-bottom:1px solid var(--tl-b);transition:border-color .2s}
+  a:hover{border-color:var(--tl)}
+
+  .ey{font-family:var(--mn);font-size:12px;letter-spacing:0.14em;color:var(--tl);text-transform:uppercase;font-weight:500;margin-bottom:36px;display:block}
+  .src{font-family:var(--mn);font-size:10.5px;letter-spacing:0.08em;color:var(--tx-d);text-transform:uppercase;margin-top:24px;display:block}
+
+  section{max-width:var(--mw);margin:0 auto;padding:var(--py) var(--px);position:relative;z-index:1}
+  .dv{max-width:var(--mw);margin:0 auto;padding:0 var(--px);position:relative;z-index:1}
+  .dv::after{content:"";display:block;height:1px;background:var(--bdr)}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .rv.v{opacity:1;transform:translateY(0)}
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  nav.site{position:sticky;top:0;z-index:50;background:rgba(6,9,15,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--px)}
+  nav.site .brand{display:flex;align-items:center;gap:10px;color:var(--tx);font-family:var(--mn);font-size:14px;font-weight:600;letter-spacing:-0.02em;border:none}
+  nav.site .brand .mk{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#4ECDC4,#2AA89A);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--bg)}
+  nav.site .lks{display:flex;align-items:center;gap:28px}
+  nav.site .lks a{color:var(--tx-s);font-size:13px;font-family:var(--sn);border:none}
+  nav.site .lks a:hover{color:var(--tx)}
+  nav.site .lks a.cta{color:var(--tl);font-weight:500}
+  @media(max-width:640px){nav.site .lks a:not(.cta){display:none}}
+
+  .hero{padding-top:120px;padding-bottom:96px}
+  .hero h1{margin-bottom:32px;max-width:920px}
+  .hero h1 em{color:var(--tl);font-style:italic}
+  .hero .lede{font-family:var(--sf);font-style:italic;font-size:clamp(20px,2.4vw,26px);line-height:1.5;color:var(--tx-s);max-width:680px;margin-bottom:56px}
+  .hero .byline{font-family:var(--mn);font-size:12px;letter-spacing:0.08em;color:var(--tx-d);text-transform:uppercase}
+  .hero .byline strong{color:var(--tx-s);font-weight:500}
+
+  .prose p{font-size:17px;line-height:1.78;color:var(--tx-s);margin-bottom:26px}
+  .prose .lead{font-size:20px;line-height:1.65;color:var(--tx);margin-bottom:36px}
+  .prose strong{color:var(--tx)}
+  .prose em{color:var(--tx)}
+
+  .pq{font-family:var(--sf);font-size:clamp(28px,3.6vw,42px);font-style:italic;font-weight:400;line-height:1.32;color:var(--tx);max-width:820px;padding:56px 0}
+  .pq em{color:var(--tl)}
+  .pq.center{text-align:center;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:72px 24px;margin:0 auto;max-width:880px}
+
+  .section-head{margin-bottom:32px;max-width:760px}
+  .section-head h2{margin-bottom:20px}
+  .section-head .deck{font-family:var(--sf);font-size:clamp(18px,2.2vw,22px);font-style:italic;color:var(--tx-s);line-height:1.5;max-width:640px}
+
+  /* ─── PRIMITIVE 1: routing-around-the-system flow (opening) — user → stack of 140 results = dead end; user → curved arc over stack → colleague ─── */
+  .flow-wrap{margin:56px 0 32px;padding:48px clamp(20px,4vw,40px);background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px}
+  .flow-wrap svg{width:100%;height:auto;display:block;max-height:420px}
+  .flow-cap{margin-top:20px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mn);font-size:10.5px;color:var(--tx-d);letter-spacing:0.08em;text-transform:uppercase;gap:24px;flex-wrap:wrap}
+  .flow-cap .stack-cap{color:var(--tx-t)}
+  .flow-cap .detour-cap{color:var(--tl);opacity:0.9}
+
+  /* ─── PRIMITIVE 2: concentric-ring topology (mirror) — inner ring 8 system dots; outer ring 8 italic persona labels; arcs = your cognitive labor ─── */
+  .concentric{margin:56px 0 32px;padding:24px 0;display:flex;flex-direction:column;align-items:center;position:relative}
+  .concentric svg{width:100%;max-width:600px;height:auto;display:block}
+  .concentric-cap{font-family:var(--sf);font-style:italic;font-size:15px;color:var(--tx-s);text-align:center;margin-top:32px;max-width:580px;line-height:1.55;padding:0 16px}
+  .concentric-cap em{color:var(--tx);font-style:italic}
+
+  /* ─── PRIMITIVE 7: agent-sees lossy-ingest diagram — structured shapes → flatten-pipe → identical rectangles → confident-wrong synthesis bubble ─── */
+  .agent-sees{margin:48px auto 24px;padding:32px 24px;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px;max-width:780px}
+  .agent-sees svg{width:100%;height:auto;display:block;max-height:240px}
+  .agent-sees-cap{font-family:var(--mn);font-size:10.5px;letter-spacing:0.08em;color:var(--tx-d);text-transform:uppercase;text-align:center;margin-top:18px}
+
+  /* ─── PRIMITIVE 9: before/after resolution panels — flat dot field vs typed clusters ─── */
+  .beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bdr);border:1px solid var(--bdr);border-radius:6px;overflow:hidden;margin:48px 0 24px}
+  @media(max-width:780px){.beforeafter{grid-template-columns:1fr}}
+  .ba-panel{padding:32px 28px 28px;background:var(--bg)}
+  .ba-panel .ba-head{font-family:var(--mn);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--tx-d);margin-bottom:4px;font-weight:500}
+  .ba-panel.after .ba-head{color:var(--tl)}
+  .ba-panel .ba-sub{font-family:var(--sf);font-style:italic;font-size:15.5px;color:var(--tx-s);margin-bottom:28px;line-height:1.4}
+  .ba-panel.after .ba-sub{color:var(--tx)}
+  .ba-panel .ba-canvas{height:240px;position:relative;overflow:hidden}
+  .ba-panel .ba-canvas svg{width:100%;height:100%;display:block;overflow:visible}
+
+  /* ─── five persona shapes ─── */
+  .personas{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin:48px 0 24px}
+  @media(max-width:880px){.personas{grid-template-columns:repeat(2,1fr);gap:32px}}
+  @media(max-width:480px){.personas{grid-template-columns:1fr}}
+  .persona{padding:24px 16px;text-align:center}
+  .persona .pname{font-family:var(--mn);font-size:11px;letter-spacing:0.14em;color:var(--tl);text-transform:uppercase;font-weight:500;margin-bottom:24px}
+  .persona .pshape{height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+  .persona .pshape svg{width:100%;max-width:160px;height:80px;display:block}
+  .persona .pdesc{font-size:13px;line-height:1.55;color:var(--tx-s);min-height:60px}
+  .persona .pdesc strong{color:var(--tx)}
+
+  /* ─── flattening funnel ─── */
+  .flat-wrap{margin:48px 0 24px;padding:48px 24px;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px}
+  .flat-wrap svg{width:100%;height:auto;display:block;max-height:420px}
+  .flat-labels{display:flex;justify-content:space-between;margin-top:20px;font-family:var(--mn);font-size:10.5px;letter-spacing:0.08em;color:var(--tx-d);text-transform:uppercase}
+  .flat-labels span{flex:1;text-align:center}
+  .flat-labels span:first-child{text-align:left}
+  .flat-labels span:last-child{text-align:right}
+
+  /* ─── numbered failure modes ─── */
+  .fmodes{margin:48px 0 24px}
+  .fmode{padding:40px 0;border-top:1px solid var(--bdr);display:grid;grid-template-columns:80px 1fr 280px;gap:32px;align-items:start}
+  .fmode:last-child{border-bottom:1px solid var(--bdr)}
+  @media(max-width:880px){.fmode{grid-template-columns:60px 1fr;gap:24px}.fmode .fmode-viz{grid-column:1/-1;margin-top:8px}}
+  .fmode .fnum{font-family:var(--mn);font-size:14px;color:var(--tl);letter-spacing:0.1em;font-weight:500}
+  .fmode .fbody h3{margin-bottom:14px}
+  .fmode .fbody p{font-size:15px;line-height:1.7;color:var(--tx-s);max-width:540px}
+  .fmode .fmode-viz{height:120px;position:relative}
+  .fmode .fmode-viz svg{width:100%;height:100%;display:block}
+
+  /* ─── PRIMITIVE 6: stratified-actors columns — three identical-height columns, fill density differs dramatically, Knowledge column = visibly empty ─── */
+  .strata-actors{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr);border:1px solid var(--bdr);border-radius:6px;overflow:hidden;margin:48px 0 24px;min-height:520px}
+  @media(max-width:780px){.strata-actors{grid-template-columns:1fr;min-height:0}}
+  .sa{padding:32px 26px 28px;background:var(--bg);display:flex;flex-direction:column;position:relative}
+  .sa .sahead{font-family:var(--mn);font-size:11px;letter-spacing:0.14em;color:var(--tl);text-transform:uppercase;font-weight:500;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--bdr)}
+  .sa.impov .sahead{color:var(--tx-t)}
+  .sa .saprops{display:flex;flex-direction:column;gap:14px;flex-grow:0}
+  .sa .prop{display:flex;align-items:center;gap:12px;font-size:13.5px;color:var(--tx-s);line-height:1.4}
+  .sa .prop::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--tx-t)}
+  .sa.impov .prop::before{background:var(--tl);opacity:0.55}
+  .sa .empty{flex-grow:1;display:flex;align-items:center;justify-content:center;min-height:180px;position:relative;margin-top:24px}
+  .sa .empty::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.04) 1px,transparent 1px);background-size:14px 14px;opacity:0.5}
+  .sa .empty .void{font-family:var(--sf);font-style:italic;font-size:15.5px;color:var(--tx-d);text-align:center;padding:0 16px;position:relative;z-index:1;line-height:1.5}
+
+  /* ─── Closing ─── */
+  .closing-block{text-align:center;max-width:860px;margin:0 auto;padding:60px 24px}
+  .closing-block h2{margin-bottom:32px;font-size:clamp(28px,3.8vw,46px);line-height:1.2}
+  .closing-block h2 em{color:var(--tl)}
+  .closing-block .c-tag{font-size:17px;color:var(--tx-s);line-height:1.7;max-width:680px;margin:0 auto 40px}
+  .closing-block .c-cta{display:inline-block;font-family:var(--mn);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--tl);border:1px solid var(--tl-b);padding:14px 28px;border-radius:4px;transition:all .2s}
+  .closing-block .c-cta:hover{background:var(--tl-s);border-color:var(--tl)}
+
+  footer{padding:32px var(--px) 60px;border-top:1px solid var(--bdr);text-align:center;position:relative;z-index:1;max-width:var(--mw);margin:0 auto}
+  footer p{font-family:var(--mn);font-size:11px;color:var(--tx-d);letter-spacing:0.04em;max-width:none;margin-bottom:6px}
+  footer .back{display:inline-block;font-family:var(--mn);font-size:11px;color:var(--tx-s);letter-spacing:0.08em;text-transform:uppercase;border:none;margin-bottom:24px}
+  footer .back:hover{color:var(--tl)}
+
+  /* ═══════ MOTION SYSTEM ═══════ */
+  /* All animations honor prefers-reduced-motion */
+
+  /* Particles travelling along motion paths (SMIL animateMotion in SVG) — no CSS needed, but we honor reduced-motion */
+  @media (prefers-reduced-motion: reduce){
+    .anim-particle{opacity:0!important;animation:none!important}
+    .mirror-arc{stroke-dashoffset:0!important;animation:none!important}
+    .mirror-label{opacity:1!important;animation:none!important}
+    .flow-bit{opacity:0!important;animation:none!important}
+    .net-pulse{opacity:0.7!important;animation:none!important}
+    .opening-svg animateMotion,.agent-sees animateMotion,.flat-wrap animateMotion{display:none}
+  }
+
+  /* MIRROR — arcs draw themselves in sequence using stroke-dashoffset */
+  .mirror-arc{animation:arc-draw 0.9s cubic-bezier(.4,0,.2,1) forwards;animation-play-state:paused}
+  .mirror-label{opacity:0;animation:label-in 0.6s ease forwards;animation-play-state:paused}
+  .concentric.in-view .mirror-arc,.concentric.in-view .mirror-label{animation-play-state:running}
+  @keyframes arc-draw{to{stroke-dashoffset:0}}
+  @keyframes label-in{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+
+  /* FUNNEL & AGENT-SEES — particles emit with CSS opacity loop (motion via SMIL inside SVG) */
+  .flow-bit{opacity:0}
+
+  /* NETWORK (failure mode 03) — arrows pulse in sequence on intersection */
+  .net-arrow{opacity:0.15;animation:net-pulse 4s ease-in-out infinite;animation-play-state:paused}
+  .fmode.in-view .net-arrow{animation-play-state:running}
+  @keyframes net-pulse{
+    0%,90%,100%{opacity:0.15;stroke-width:0.8}
+    20%,40%{opacity:0.85;stroke-width:1.4}
+    50%{opacity:0.5;stroke-width:1}
+  }
+
+
+  /* ═══════ SUBSTRATE-STACK PRIMITIVES ═══════ */
+  
+  /* §1 CONCORDANCE — two-column criteria mapping */
+  .concordance{margin:56px 0 32px;padding:40px clamp(20px,4vw,40px) 32px;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px}
+  .concordance svg{width:100%;height:auto;display:block;max-height:560px}
+  .concordance-cap{font-family:var(--sf);font-style:italic;font-size:15px;color:var(--tx-s);text-align:center;margin-top:28px;max-width:620px;margin-left:auto;margin-right:auto;line-height:1.55;padding:0 16px}
+  .concordance-cap em{color:var(--tx)}
+  
+  /* §2 SCORECARD — 5×5 evidence grid */
+  .scorecard{margin:56px 0 32px;padding:36px clamp(16px,3vw,28px) 28px;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px;overflow-x:auto}
+  .scorecard svg{width:100%;height:auto;display:block;min-width:560px}
+  
+  /* §3 + §4 STRATA-STACK — layered architecture */
+  .strata-stack{margin:56px 0 32px;padding:40px clamp(20px,4vw,40px) 32px;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px}
+  .strata-stack svg{width:100%;height:auto;display:block;max-height:540px}
+  .strata-stack-cap{font-family:var(--mn);font-size:10.5px;letter-spacing:0.08em;color:var(--tx-d);text-transform:uppercase;text-align:center;margin-top:20px}
+  .strata-stack-cap em{font-family:var(--sf);font-style:italic;text-transform:none;font-size:13px;letter-spacing:0;color:var(--tx-s)}
+  
+  /* §5 READINESS-SCALE — horizontal substrate-readiness progress */
+  .readiness-scale{margin:56px 0 32px;padding:48px clamp(20px,4vw,40px) 36px;background:var(--bg-w);border:1px solid var(--bdr);border-radius:6px}
+  .readiness-scale svg{width:100%;height:auto;display:block;max-height:300px}
+  
+  /* ═══════ SUBSTRATE-STACK ANIMATIONS ═══════ */
+  
+  /* §1 concordance lines draw in */
+  .concord-line{stroke-dasharray:360;stroke-dashoffset:360;animation:concord-in 1.1s cubic-bezier(.4,0,.2,1) forwards;animation-play-state:paused}
+  .concordance.in-view .concord-line{animation-play-state:running}
+  @keyframes concord-in{to{stroke-dashoffset:0}}
+  
+  /* §2 scorecard cells scale in */
+  .score-cell{opacity:0;transform-origin:center;animation:cell-pop 0.45s cubic-bezier(.34,1.56,.64,1) forwards;animation-play-state:paused}
+  .scorecard.in-view .score-cell{animation-play-state:running}
+  @keyframes cell-pop{from{opacity:0;transform:scale(0.4)}to{opacity:1;transform:scale(1)}}
+  
+  /* §3 + §4 strata + risers assemble */
+  .stratum{opacity:0;transform:translateY(8px);animation:stratum-in 0.7s cubic-bezier(.4,0,.2,1) forwards;animation-play-state:paused}
+  .stratum.stratum-auth{transform:translateY(-16px)}
+  .riser{opacity:0;animation:riser-in 0.5s ease forwards;animation-play-state:paused}
+  .strata-stack.in-view .stratum,.strata-stack.in-view .riser{animation-play-state:running}
+  @keyframes stratum-in{to{opacity:1;transform:translateY(0)}}
+  @keyframes riser-in{to{opacity:1}}
+  
+  /* §5 doc-needle pulse + gap-arrow draw-in */
+  .doc-needle{animation:doc-pulse 2.6s ease-in-out infinite}
+  .gap-arrow{animation:gap-in 1.6s cubic-bezier(.4,0,.2,1) forwards 1.2s;animation-play-state:paused}
+  .gap-arrow-head{animation:fade-in 0.3s ease forwards 2.6s;animation-play-state:paused}
+  .readiness-scale.in-view .gap-arrow,.readiness-scale.in-view .gap-arrow-head{animation-play-state:running}
+  @keyframes doc-pulse{0%,100%{transform:scale(1);opacity:0.92}50%{transform:scale(1.35);opacity:1}}
+  @keyframes gap-in{to{stroke-dashoffset:0}}
+  @keyframes fade-in{to{opacity:1}}
+  
+  /* Honor prefers-reduced-motion for all substrate-stack animations */
+  @media (prefers-reduced-motion: reduce){
+    .concord-line{stroke-dashoffset:0!important;animation:none!important}
+    .score-cell{opacity:1!important;transform:scale(1)!important;animation:none!important}
+    .stratum{opacity:1!important;transform:none!important;animation:none!important}
+    .riser{opacity:1!important;animation:none!important}
+    .doc-needle{animation:none!important}
+    .gap-arrow{stroke-dashoffset:0!important;animation:none!important}
+    .gap-arrow-head{opacity:1!important;animation:none!important}
+  }
+
+</style>
+</head>
+<body>
+
+<nav class="site">
+  <a href="/" class="brand"><span class="mk">V</span>VanaMD</a>
+  <div class="lks">
+    <a href="/blog">Blog</a>
+    <a href="/">Product</a>
+    <a href="/#follow" class="cta">Follow the Build</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="ey rv">Essay · 12 min read</span>
+  <h1 class="rv">Moving Knowledge <em>Up the Substrate Stack.</em></h1>
+  <p class="lede rv">Nate Jones scored documentation at 1 of 5 on his agent-substrate diagnostic. He's right. Here's what fixing that actually requires.</p>
+  <p class="byline rv"><strong>Matt Rathbun</strong> &nbsp;·&nbsp; May 2026</p>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- INTRO — Karri Saarinen and Nate Jones -->
+<section>
+  <div class="prose">
+    <p class="rv">Karri Saarinen called issue tracking dead in March, and six weeks later OpenAI shipped Symphony and Linear became the literal control plane for autonomous coding. Some teams reportedly saw a 500% increase in landed pull requests. The thing that had just been eulogized was now the substrate that made all of it work.</p>
+    <p class="rv"><a href="https://natesnewsletter.substack.com/p/issue-trackers-agent-infrastructure" style="color:#4ECDC4;text-decoration:none;border-bottom:1px solid rgba(78,205,196,0.3)">Nate Jones wrote the post-mortem on that inversion in May 2026</a>. His argument is that issue trackers, CRMs, ERPs, and service desks accidentally became the best agent infrastructure on the market. The structural primitives that solve human asynchronous coordination turned out to be exactly what autonomous agents need. The translation step is going away. The state machine, the assignee field, and the audit history are all staying, and they're going to be doing more work going forward, not less.</p>
+    <p class="rv">Jones ran his diagnostic across most of the categories that hold organizational state. Issue trackers, CRMs, service desks, and ERPs came out as the strong candidates, with most of the five properties already in place. Email and chat came out weaker because their verbs are conversational rather than structural. Spreadsheets sit in a middle position, with structure that depends entirely on whether the author designed the sheet well. Documentation landed near the bottom, with version history as the only property the category reliably delivers. That assessment matches the gap <a href="https://knowledge-substrate.com" style="color:#4ECDC4;text-decoration:none;border-bottom:1px solid rgba(78,205,196,0.3)">the knowledge substrate argument</a> has been pointing at for the last several months. The bottleneck for AI agents in the enterprise has moved from the model to the substrate, and the documentation layer is where the substrate is in the worst shape.</p>
+    <p class="rv">The two analyses meet in the middle. Jones described the operational properties that make any tool agent infrastructure. The knowledge substrate argument describes the data properties that make any knowledge layer worth operating on. Documentation today fails on both lenses simultaneously, and the two failures compound each other. Building VanaMD has been the work of figuring out how to fix both at once: how to move knowledge management up the substrate value stack onto the same tier the coordination tools have already reached.</p>
+    <p class="rv">That's the piece I want to make explicit here.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- §1 — The two lenses agree -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">Two lenses, one diagnosis</span>
+    <h2>The two lenses agree.</h2>
+    <p class="deck">The Jones diagnostic looks at how a tool <em>behaves</em>. The VANA frame looks at how the data is <em>stored</em>. They are not the same five questions. They examine the substrate from different altitudes — and they agree.</p>
+  </div>
+
+  <div class="concordance rv" aria-label="Two diagnostic lenses (Jones's 5 questions and VANA's 4 properties) map to each other and converge on the same verdict for documentation.">
+<svg viewBox="0 0 880 520" preserveAspectRatio="xMidYMid meet" class="concordance-svg" aria-label="Jones's 5 operational questions on the left, mapped to VANA's 4 data properties on the right by thin teal lines. Both diagnostic frames converge on the same verdict for documentation tools.">
+  <text x="40" y="56" font-family="JetBrains Mono" font-size="10" fill="#94A3B8" letter-spacing="0.14em">JONES DIAGNOSTIC · operational layer</text>
+<line x1="40" y1="64" x2="280" y2="64" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+<text x="840" y="56" font-family="JetBrains Mono" font-size="10" fill="#94A3B8" letter-spacing="0.14em" text-anchor="end">VANA FRAME · data layer</text>
+<line x1="600" y1="64" x2="840" y2="64" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+
+  <!-- ═══════ MAPPING LINES (animate in on intersection) ═══════ -->
+  <path class="concord-line" d="M 295,91 C 440.0,91 440.0,236 585,236" stroke="rgba(78,205,196,0.45)" stroke-width="1.2" fill="none" style="animation-delay:0.6s"/>
+  <path class="concord-line" d="M 295,147 C 440.0,147 440.0,171 585,171" stroke="rgba(78,205,196,0.45)" stroke-width="1.2" fill="none" style="animation-delay:0.78s"/>
+  <path class="concord-line" d="M 295,203 C 440.0,203 440.0,171 585,171" stroke="rgba(78,205,196,0.45)" stroke-width="1.2" fill="none" style="animation-delay:0.96s"/>
+  <path class="concord-line" d="M 295,259 C 440.0,259 440.0,236 585,236" stroke="rgba(78,205,196,0.45)" stroke-width="1.2" fill="none" style="animation-delay:1.1400000000000001s"/>
+  <path class="concord-line" d="M 295,315 C 440.0,315 440.0,106 585,106" stroke="rgba(78,205,196,0.45)" stroke-width="1.2" fill="none" style="animation-delay:1.3199999999999998s"/>
+
+  <!-- ═══════ JONES COLUMN — 5 questions ═══════ -->
+  <text x="95" y="95" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.14em">01</text>
+  <text x="125" y="95" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">Records</text>
+  <text x="125" y="111" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">or just content?</text>
+  <circle cx="295" cy="91" r="3" fill="#E8ECF1"/>
+  <text x="95" y="151" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.14em">02</text>
+  <text x="125" y="151" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">State machine</text>
+  <text x="125" y="167" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">or just labels?</text>
+  <circle cx="295" cy="147" r="3" fill="#E8ECF1"/>
+  <text x="95" y="207" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.14em">03</text>
+  <text x="125" y="207" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">Ownership</text>
+  <text x="125" y="223" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">field, not implication?</text>
+  <circle cx="295" cy="203" r="3" fill="#E8ECF1"/>
+  <text x="95" y="263" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.14em">04</text>
+  <text x="125" y="263" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">Structural verbs</text>
+  <text x="125" y="279" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">not conversational?</text>
+  <circle cx="295" cy="259" r="3" fill="#E8ECF1"/>
+  <text x="95" y="319" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.14em">05</text>
+  <text x="125" y="319" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">Queryable history</text>
+  <text x="125" y="335" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">not just visible?</text>
+  <circle cx="295" cy="315" r="3" fill="#E8ECF1"/>
+
+  <!-- ═══════ VANA COLUMN — 4 properties ═══════ -->
+  <text x="785" y="110" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" letter-spacing="0.16em" font-weight="500">V</text>
+  <text x="807" y="110" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">Versioned</text>
+  <text x="807" y="126" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">tracked, attributable, reversible</text>
+  <circle cx="585" cy="106" r="3" fill="#E8ECF1"/>
+  <text x="785" y="175" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" letter-spacing="0.16em" font-weight="500">A</text>
+  <text x="807" y="175" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">Authoritative</text>
+  <text x="807" y="191" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">one source of truth, current</text>
+  <circle cx="585" cy="171" r="3" fill="#E8ECF1"/>
+  <text x="785" y="240" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" letter-spacing="0.16em" font-weight="500">N</text>
+  <text x="807" y="240" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">Native format</text>
+  <text x="807" y="256" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">structured stays structured</text>
+  <circle cx="585" cy="236" r="3" fill="#E8ECF1"/>
+  <text x="785" y="305" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" letter-spacing="0.16em" font-weight="500">A</text>
+  <text x="807" y="305" font-family="DM Sans" font-size="15" fill="#E8ECF1" font-weight="500">Accessible</text>
+  <text x="807" y="321" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8">human + agent protocols</text>
+  <circle cx="585" cy="301" r="3" fill="#E8ECF1"/>
+
+  <!-- Both lenses converge on the same target -->
+<line x1="60" y1="420" x2="820" y2="420" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+<text x="440" y="446" font-family="Instrument Serif" font-style="italic" font-size="17" fill="#94A3B8" text-anchor="middle">Both lenses, examined honestly, return the same answer:</text>
+<text x="440" y="478" font-family="DM Sans" font-size="22" fill="#E8ECF1" text-anchor="middle" font-weight="500">documentation tools fail on both axes simultaneously.</text>
+<text x="440" y="504" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.18em">SHARED VERDICT</text>
+</svg>
+    <p class="concordance-cap">Different angles. Same diagnosis. The Jones diagnostic examines <em>how a tool behaves</em>; the VANA frame examines <em>how the data is stored</em>. Documentation fails on both simultaneously.</p>
+  </div>
+
+  <div class="prose" style="margin-top:48px">
+    <p class="rv">The Jones diagnostic is five questions. Run them on any tool in your stack:</p>
+    <p class="rv">The VANA frame from the canonical knowledge-substrate argument is four properties at a different altitude:</p>
+    <p class="rv">These are not the same five questions. They look at the substrate from two different angles. Jones is asking how the system <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">behaves</em> when an agent operates through it. The VANA frame is asking how the data is <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">stored</em> underneath. Both lenses have to return clean answers for the substrate to actually work, and both lenses agree on the same diagnosis for the documentation category as it currently exists.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- §2 — Why documentation got 1 of 5 -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">The diagnostic</span>
+    <h2>Why documentation got 1 of 5.</h2>
+    <p class="deck">Run Jones's five questions across the categories that hold organizational state. Coordination tools score 4 or 5 of 5. Documentation scores 1.</p>
+  </div>
+
+  <div class="scorecard rv" aria-label="A diagnostic scorecard showing tool categories against Jones's five questions. Documentation scores 1 of 5; coordination tools score 5 of 5.">
+<svg viewBox="0 0 880 460" preserveAspectRatio="xMidYMid meet" class="scorecard-svg" aria-label="A 5×5 scorecard grid. Rows are Jones's diagnostic questions. Columns are tool categories (Linear, Jira, Salesforce, Spreadsheets, Documentation). Filled dots mean pass, empty circles mean fail, half-filled mean partial. Documentation column is mostly empty, scoring 1 of 5 versus Linear/Jira/Salesforce at 5 of 5.">
+  <!-- Documentation column highlight -->
+  <rect x="704.0" y="52" width="116.0" height="370" rx="2" fill="rgba(78,205,196,0.04)" stroke="rgba(78,205,196,0.18)" stroke-width="1"/>
+
+  <!-- Headers -->
+  <text x="298.0" y="60" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Linear</text>
+  <text x="414.0" y="60" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Jira</text>
+  <text x="530.0" y="60" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Salesforce</text>
+  <text x="646.0" y="60" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Spreadsheets</text>
+  <text x="762.0" y="60" font-family="DM Sans" font-size="13" fill="#4ECDC4" text-anchor="middle" font-weight="600">Documentation</text>
+  <line x1="240" y1="74" x2="820" y2="74" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+
+  <!-- Rows -->
+  <text x="20" y="105" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.10em">01</text>
+  <text x="50" y="105" font-family="DM Sans" font-size="14" fill="#E8ECF1" font-weight="500">Records</text>
+    <circle class="score-cell" cx="298.0" cy="100" r="7" fill="#4ECDC4" style="animation-delay:0.40s"/>
+    <circle class="score-cell" cx="414.0" cy="100" r="7" fill="#4ECDC4" style="animation-delay:0.46s"/>
+    <circle class="score-cell" cx="530.0" cy="100" r="7" fill="#4ECDC4" style="animation-delay:0.52s"/>
+    <g class="score-cell" style="animation-delay:0.58s"><circle cx="646.0" cy="100" r="7" fill="none" stroke="#4ECDC4" stroke-width="1.2"/><path d="M 639.0,100 A 7,7 0 0,1 653.0,100 Z" fill="#4ECDC4"/></g>
+    <circle class="score-cell" cx="762.0" cy="100" r="7" fill="none" stroke="#475569" stroke-width="1.2" style="animation-delay:0.64s"/>
+  <line x1="20" y1="128" x2="820" y2="128" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  <text x="20" y="161" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.10em">02</text>
+  <text x="50" y="161" font-family="DM Sans" font-size="14" fill="#E8ECF1" font-weight="500">State machine</text>
+    <circle class="score-cell" cx="298.0" cy="156" r="7" fill="#4ECDC4" style="animation-delay:0.58s"/>
+    <circle class="score-cell" cx="414.0" cy="156" r="7" fill="#4ECDC4" style="animation-delay:0.64s"/>
+    <circle class="score-cell" cx="530.0" cy="156" r="7" fill="#4ECDC4" style="animation-delay:0.70s"/>
+    <g class="score-cell" style="animation-delay:0.76s"><circle cx="646.0" cy="156" r="7" fill="none" stroke="#4ECDC4" stroke-width="1.2"/><path d="M 639.0,156 A 7,7 0 0,1 653.0,156 Z" fill="#4ECDC4"/></g>
+    <circle class="score-cell" cx="762.0" cy="156" r="7" fill="none" stroke="#475569" stroke-width="1.2" style="animation-delay:0.82s"/>
+  <line x1="20" y1="184" x2="820" y2="184" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  <text x="20" y="217" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.10em">03</text>
+  <text x="50" y="217" font-family="DM Sans" font-size="14" fill="#E8ECF1" font-weight="500">Ownership</text>
+    <circle class="score-cell" cx="298.0" cy="212" r="7" fill="#4ECDC4" style="animation-delay:0.76s"/>
+    <circle class="score-cell" cx="414.0" cy="212" r="7" fill="#4ECDC4" style="animation-delay:0.82s"/>
+    <circle class="score-cell" cx="530.0" cy="212" r="7" fill="#4ECDC4" style="animation-delay:0.88s"/>
+    <circle class="score-cell" cx="646.0" cy="212" r="7" fill="#4ECDC4" style="animation-delay:0.94s"/>
+    <circle class="score-cell" cx="762.0" cy="212" r="7" fill="none" stroke="#475569" stroke-width="1.2" style="animation-delay:1.00s"/>
+  <line x1="20" y1="240" x2="820" y2="240" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  <text x="20" y="273" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.10em">04</text>
+  <text x="50" y="273" font-family="DM Sans" font-size="14" fill="#E8ECF1" font-weight="500">Structural verbs</text>
+    <circle class="score-cell" cx="298.0" cy="268" r="7" fill="#4ECDC4" style="animation-delay:0.94s"/>
+    <circle class="score-cell" cx="414.0" cy="268" r="7" fill="#4ECDC4" style="animation-delay:1.00s"/>
+    <circle class="score-cell" cx="530.0" cy="268" r="7" fill="#4ECDC4" style="animation-delay:1.06s"/>
+    <g class="score-cell" style="animation-delay:1.12s"><circle cx="646.0" cy="268" r="7" fill="none" stroke="#4ECDC4" stroke-width="1.2"/><path d="M 639.0,268 A 7,7 0 0,1 653.0,268 Z" fill="#4ECDC4"/></g>
+    <circle class="score-cell" cx="762.0" cy="268" r="7" fill="none" stroke="#475569" stroke-width="1.2" style="animation-delay:1.18s"/>
+  <line x1="20" y1="296" x2="820" y2="296" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+  <text x="20" y="329" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.10em">05</text>
+  <text x="50" y="329" font-family="DM Sans" font-size="14" fill="#E8ECF1" font-weight="500">Queryable history</text>
+    <circle class="score-cell" cx="298.0" cy="324" r="7" fill="#4ECDC4" style="animation-delay:1.12s"/>
+    <circle class="score-cell" cx="414.0" cy="324" r="7" fill="#4ECDC4" style="animation-delay:1.18s"/>
+    <circle class="score-cell" cx="530.0" cy="324" r="7" fill="#4ECDC4" style="animation-delay:1.24s"/>
+    <g class="score-cell" style="animation-delay:1.30s"><circle cx="646.0" cy="324" r="7" fill="none" stroke="#4ECDC4" stroke-width="1.2"/><path d="M 639.0,324 A 7,7 0 0,1 653.0,324 Z" fill="#4ECDC4"/></g>
+    <g class="score-cell" style="animation-delay:1.36s"><circle cx="762.0" cy="324" r="7" fill="none" stroke="#4ECDC4" stroke-width="1.2"/><path d="M 755.0,324 A 7,7 0 0,1 769.0,324 Z" fill="#4ECDC4"/></g>
+
+  <!-- Score row -->
+  <line x1="20" y1="380" x2="820" y2="380" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  <text x="50" y="400" font-family="JetBrains Mono" font-size="10" fill="#94A3B8" letter-spacing="0.16em">SCORE</text>
+  <text x="298.0" y="404" font-family="DM Sans" font-size="18" fill="#E8ECF1" text-anchor="middle" font-weight="500">5/5</text>
+  <text x="414.0" y="404" font-family="DM Sans" font-size="18" fill="#E8ECF1" text-anchor="middle" font-weight="500">5/5</text>
+  <text x="530.0" y="404" font-family="DM Sans" font-size="18" fill="#E8ECF1" text-anchor="middle" font-weight="500">5/5</text>
+  <text x="646.0" y="404" font-family="DM Sans" font-size="18" fill="#E8ECF1" text-anchor="middle" font-weight="500">3/5</text>
+  <text x="762.0" y="404" font-family="DM Sans" font-size="22" fill="#4ECDC4" text-anchor="middle" font-weight="700">1/5</text>
+</svg>
+  </div>
+
+  <div class="prose" style="margin-top:48px">
+    <p class="rv">Run Jones's questions against the wikis, document editors, and modern note-taking platforms most organizations rely on as their knowledge layer.</p>
+    <p class="rv"><strong style="color:#E8ECF1;font-weight:600">Records?</strong> No. A page is a content blob. There's a title, a body, maybe some tags. Nothing about the document tells you what <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">kind</em> of thing it is. A policy reads the same as a runbook reads the same as a brainstorm. The structure of the entity is whatever the human author decided to type that morning.</p>
+    <p class="rv">The state machine is worse. Documents have two states (draft and published) and sometimes archived if you're using a tool that thought about it. There is no lifecycle that captures how a decision becomes active and then gets superseded, or how a piece of analysis ages from confident to contested. The state of a document is whatever the version date says, and the version date is the cheapest signal in knowledge work.</p>
+    <p class="rv"><strong style="color:#E8ECF1;font-weight:600">Ownership?</strong> Also no. There's a creator field and there's a list of editors. Neither is ownership. A document with seventeen editors over four years has no accountable owner. It has a haunted history. When an agent reads it and acts on it badly, there is nobody to escalate to.</p>
+    <p class="rv">For verbs, the situation is the same as everywhere else in this category: edit, comment, share. Conversational. A wiki page does not get <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">resolved</em> the way a ticket gets resolved. Its semantics are whatever the prose says, which means the agent has to re-derive the semantics every time it touches the document.</p>
+    <p class="rv"><strong style="color:#E8ECF1;font-weight:600">Queryable history</strong> is the one most documentation tools get partial credit for. Version history exists. Sometimes it's even navigable in the UI. But "I can see it in a sidebar" is not the same thing as "I can ask, what changed in the deployment policy between Q2 and Q3, and what other documents were updated in the same commit." The first is visibility. The second is queryability. They aren't the same property.</p>
+    <p class="rv">So 1 of 5. Jones is right. And against the VANA frame the result is the same: fragmented authority, native formats only by accident, accessibility skewed entirely toward human readers. The diagnostic isn't tool-shopping. It's a description of the category. The tools at the top of the documentation market today are 1-of-5 tools because the category was built to be a 1-of-5 category. There was no reason to build it any other way until agents arrived as a new class of consumer.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- §3 — What moving up the stack requires -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">The architecture</span>
+    <h2>What moving up the stack requires.</h2>
+    <p class="deck">The path up the stack: deliver VANA at the data layer and Jones's five properties at the operational layer in the same product, on purpose, from the data model up.</p>
+  </div>
+
+  <div class="strata-stack rv" aria-label="Two-stratum architecture: operational layer above, data layer below, with risers between them.">
+<svg viewBox="0 0 880 440" preserveAspectRatio="xMidYMid meet" class="strata-svg" aria-label="A two-stratum architecture stack. The operational layer (Jones's 5 properties) on top rests on the data layer (VANA's 4 properties) below. Vertical risers connect each operational property to its data foundation.">
+  <text x="60" y="56" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.16em">OPERATIONAL LAYER · Jones 5 properties</text>
+<line x1="60" y1="64" x2="820" y2="64" stroke="rgba(78,205,196,0.18)" stroke-width="1"/>
+  <g class="stratum stratum-op" style="animation-delay:0.80s">
+    <rect x="64.0" y="80" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="136.0" y="108" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">01</text>
+    <text x="136.0" y="130" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Records</text>
+  </g>
+  <g class="stratum stratum-op" style="animation-delay:0.90s">
+    <rect x="216.0" y="80" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="288.0" y="108" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">02</text>
+    <text x="288.0" y="130" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">State machine</text>
+  </g>
+  <g class="stratum stratum-op" style="animation-delay:1.00s">
+    <rect x="368.0" y="80" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="440.0" y="108" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">03</text>
+    <text x="440.0" y="130" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Ownership</text>
+  </g>
+  <g class="stratum stratum-op" style="animation-delay:1.10s">
+    <rect x="520.0" y="80" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="592.0" y="108" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">04</text>
+    <text x="592.0" y="130" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Structural verbs</text>
+  </g>
+  <g class="stratum stratum-op" style="animation-delay:1.20s">
+    <rect x="672.0" y="80" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="744.0" y="108" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">05</text>
+    <text x="744.0" y="130" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Queryable history</text>
+  </g>
+
+  <!-- Risers connecting strata -->
+  <line class="riser" x1="136.0" y1="160" x2="136.0" y2="280" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.50s"/>
+  <line class="riser" x1="288.0" y1="160" x2="288.0" y2="280" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.58s"/>
+  <line class="riser" x1="440.0" y1="160" x2="440.0" y2="280" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.66s"/>
+  <line class="riser" x1="592.0" y1="160" x2="592.0" y2="280" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.74s"/>
+  <line class="riser" x1="744.0" y1="160" x2="744.0" y2="280" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.82s"/>
+
+  <text x="440" y="240" font-family="Instrument Serif" font-style="italic" font-size="16" fill="#94A3B8" text-anchor="middle">rests on</text>
+<text x="440" y="258" font-family="JetBrains Mono" font-size="9" fill="#475569" text-anchor="middle" letter-spacing="0.14em">↑ operational depends on data ↑</text>
+
+  <g class="stratum stratum-data" style="animation-delay:0.40s">
+    <rect x="64.0" y="280" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="155.0" y="308" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.16em" font-weight="500">V</text>
+    <text x="155.0" y="330" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Versioned</text>
+  </g>
+  <g class="stratum stratum-data" style="animation-delay:0.50s">
+    <rect x="254.0" y="280" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="345.0" y="308" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.16em" font-weight="500">A</text>
+    <text x="345.0" y="330" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Authoritative</text>
+  </g>
+  <g class="stratum stratum-data" style="animation-delay:0.60s">
+    <rect x="444.0" y="280" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="535.0" y="308" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.16em" font-weight="500">N</text>
+    <text x="535.0" y="330" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Native format</text>
+  </g>
+  <g class="stratum stratum-data" style="animation-delay:0.70s">
+    <rect x="634.0" y="280" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="725.0" y="308" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.16em" font-weight="500">A</text>
+    <text x="725.0" y="330" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Accessible</text>
+  </g>
+  <text x="60" y="406" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.16em">DATA LAYER · VANA properties</text>
+<line x1="60" y1="392" x2="820" y2="392" stroke="rgba(78,205,196,0.18)" stroke-width="1"/>
+</svg>
+    <p class="strata-stack-cap">two strata · five operational properties · four data properties · one substrate</p>
+  </div>
+
+  <div class="prose" style="margin-top:48px">
+    <p class="rv">The premise of the work I've been doing on VanaMD is straightforward enough to state in a sentence.</p>
+    <p class="rv">That sentence is easier to write than to ship. Here's what each property looks like in practice when the design constraint is hitting both lenses at once.</p>
+    <p class="rv"><strong style="color:#E8ECF1;font-weight:600">Records, not content.</strong> Every document is a typed entity. It carries a classification (decision, policy, runbook, reference, or brief) and lives inside a zone with a schema that declares which slots the document is supposed to fill. The schema is part of the data model, not a UI convention. That means it travels with the document everywhere it goes: into the API, into Git, into the MCP responses an agent reads. <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">Native format</em> and <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">records</em> end up being the same property at different altitudes. Markdown gives you the format. The schema gives you the structure inside the format.</p>
+    <p class="rv">For the lifecycle layer, documents move through real states. Decisions go PROPOSED, ACTIVE, then SUPERSEDED, with the dependency graph tracking which active decisions a new one is replacing. Verdicts on individual claims have their own state machine: SOLID, AGING, CONTESTED, DRIFT. Those states are continuously re-evaluated as the document and its dependencies change. A document doesn't stay SOLID because nobody touched it. It stays SOLID because the system keeps checking. This is what <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">Authoritative</em> looks like when it's not a sticker. The canonical status of every claim is a queryable property, not a tribal memory.</p>
+    <p class="rv"><strong style="color:#E8ECF1;font-weight:600">Ownership as a field.</strong> Owner is first-class on every document, surfaced in the editor's profile bar and queryable through the API. Decisions carry decision-makers separately, because the person accountable for a decision today is often not the one who wrote it. The distinction matters for agents the same way it matters for humans. The agent needs to know who to escalate to, not who to credit.</p>
+    <p class="rv">The verb layer is where I'd give the platform partial credit today. The vocabulary covers create, classify, move, publish, supersede, and score. It's stronger than wiki vocabulary but not yet as crisp as the issue-tracker primitives Jones names. Assign, resolve, block. Closing that gap is on the roadmap. I'd put VanaMD at 4 of 5 on Jones's diagnostic right now, with the verb layer being the part that still needs more work.</p>
+    <p class="rv">For history, the storage layer is Git. Every change is a commit. The history is replayable through both the UI and the API. That makes it <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">Versioned</em> in the VANA sense: true version control with branching, blame, and diff, instead of the read-only timeline most documentation tools call version history. The kind of question you can ask against Git history is a different class of question than what a sidebar can answer, and that gap matters when an agent is trying to reconstruct what happened the last time someone shipped a change to the document it's about to touch.</p>
+    <p class="rv">Four of five today, with a clean path to the fifth. The VANA properties and Jones's coordination properties end up reinforcing each other when the design constraint is to deliver both, because they're describing the same substrate from two angles. You can't have <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">Authoritative</em> in any meaningful way without a state machine. You can't have <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">Versioned</em> without queryable history. <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">Native format</em> and <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">Records</em> converge in the schema layer. The two frames aren't competing. They're the inside and outside of the same design problem.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- §4 — The authority layer -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">A third layer</span>
+    <h2>The authority layer.</h2>
+    <p class="deck">Structure makes the agent operational. It doesn't necessarily make it trustworthy. A perfectly structured document can faithfully transmit a misspecified intent — and the agent will act on it with confidence.</p>
+  </div>
+
+  <div class="strata-stack grown rv" aria-label="Three-stratum architecture: authority layer above, operational layer in the middle, data layer below.">
+<svg viewBox="0 0 880 520" preserveAspectRatio="xMidYMid meet" class="strata-svg-grown" aria-label="The same two-stratum architecture from the previous section, now with a third stratum added on top: the Authority layer that governs what the underlying state is allowed to mean.">
+  <text x="60" y="26" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.16em">AUTHORITY LAYER · governs meaning</text>
+<line x1="60" y1="14" x2="820" y2="14" stroke="rgba(78,205,196,0.36)" stroke-width="1"/>
+<text x="820" y="26" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#94A3B8" text-anchor="end">NEW</text>
+
+<text x="60" y="146" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.16em">OPERATIONAL LAYER · Jones 5 properties</text>
+<line x1="60" y1="134" x2="820" y2="134" stroke="rgba(78,205,196,0.18)" stroke-width="1"/>
+
+<text x="60" y="346" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.16em">DATA LAYER · VANA properties</text>
+<line x1="60" y1="334" x2="820" y2="334" stroke="rgba(78,205,196,0.18)" stroke-width="1"/>
+
+  <!-- Risers (animate in after strata appear) -->
+  <line class="riser" x1="136.0" y1="240" x2="136.0" y2="360" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.50s"/>
+  <line class="riser" x1="288.0" y1="240" x2="288.0" y2="360" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.56s"/>
+  <line class="riser" x1="440.0" y1="240" x2="440.0" y2="360" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.62s"/>
+  <line class="riser" x1="592.0" y1="240" x2="592.0" y2="360" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.68s"/>
+  <line class="riser" x1="744.0" y1="240" x2="744.0" y2="360" stroke="rgba(78,205,196,0.20)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:1.74s"/>
+  <line class="riser auth-riser" x1="155.0" y1="120" x2="155.0" y2="160" stroke="rgba(78,205,196,0.32)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:3.20s"/>
+  <line class="riser auth-riser" x1="345.0" y1="120" x2="345.0" y2="160" stroke="rgba(78,205,196,0.32)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:3.26s"/>
+  <line class="riser auth-riser" x1="535.0" y1="120" x2="535.0" y2="160" stroke="rgba(78,205,196,0.32)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:3.32s"/>
+  <line class="riser auth-riser" x1="725.0" y1="120" x2="725.0" y2="160" stroke="rgba(78,205,196,0.32)" stroke-width="1" stroke-dasharray="3 4" style="animation-delay:3.38s"/>
+
+  <!-- Authority stratum (NEW — slides in from above) -->
+  <g class="stratum stratum-auth" style="animation-delay:2.60s">
+    <rect x="64.0" y="40" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.16)" stroke="rgba(78,205,196,0.55)" stroke-width="1.2"/>
+    <text x="155.0" y="72" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="600">intent</text>
+    <text x="155.0" y="94" font-family="Instrument Serif" font-style="italic" font-size="12" fill="#94A3B8" text-anchor="middle">what this is for</text>
+  </g>
+  <g class="stratum stratum-auth" style="animation-delay:2.70s">
+    <rect x="254.0" y="40" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.16)" stroke="rgba(78,205,196,0.55)" stroke-width="1.2"/>
+    <text x="345.0" y="72" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="600">scope</text>
+    <text x="345.0" y="94" font-family="Instrument Serif" font-style="italic" font-size="12" fill="#94A3B8" text-anchor="middle">what it covers</text>
+  </g>
+  <g class="stratum stratum-auth" style="animation-delay:2.80s">
+    <rect x="444.0" y="40" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.16)" stroke="rgba(78,205,196,0.55)" stroke-width="1.2"/>
+    <text x="535.0" y="72" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="600">verdict</text>
+    <text x="535.0" y="94" font-family="Instrument Serif" font-style="italic" font-size="12" fill="#94A3B8" text-anchor="middle">is it true now?</text>
+  </g>
+  <g class="stratum stratum-auth" style="animation-delay:2.90s">
+    <rect x="634.0" y="40" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.16)" stroke="rgba(78,205,196,0.55)" stroke-width="1.2"/>
+    <text x="725.0" y="72" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="600">provenance</text>
+    <text x="725.0" y="94" font-family="Instrument Serif" font-style="italic" font-size="12" fill="#94A3B8" text-anchor="middle">who said so</text>
+  </g>
+
+  <!-- Operational stratum -->
+  <g class="stratum stratum-op" style="animation-delay:0.80s">
+    <rect x="64.0" y="160" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="136.0" y="188" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">01</text>
+    <text x="136.0" y="210" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Records</text>
+  </g>
+  <g class="stratum stratum-op" style="animation-delay:0.88s">
+    <rect x="216.0" y="160" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="288.0" y="188" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">02</text>
+    <text x="288.0" y="210" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">State machine</text>
+  </g>
+  <g class="stratum stratum-op" style="animation-delay:0.96s">
+    <rect x="368.0" y="160" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="440.0" y="188" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">03</text>
+    <text x="440.0" y="210" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Ownership</text>
+  </g>
+  <g class="stratum stratum-op" style="animation-delay:1.04s">
+    <rect x="520.0" y="160" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="592.0" y="188" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">04</text>
+    <text x="592.0" y="210" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Structural verbs</text>
+  </g>
+  <g class="stratum stratum-op" style="animation-delay:1.12s">
+    <rect x="672.0" y="160" width="144.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="744.0" y="188" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.12em">05</text>
+    <text x="744.0" y="210" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Queryable history</text>
+  </g>
+
+  <!-- Data stratum -->
+  <g class="stratum stratum-data" style="animation-delay:0.30s">
+    <rect x="64.0" y="360" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="155.0" y="388" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.16em" font-weight="500">V</text>
+    <text x="155.0" y="410" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Versioned</text>
+  </g>
+  <g class="stratum stratum-data" style="animation-delay:0.38s">
+    <rect x="254.0" y="360" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="345.0" y="388" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.16em" font-weight="500">A</text>
+    <text x="345.0" y="410" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Authoritative</text>
+  </g>
+  <g class="stratum stratum-data" style="animation-delay:0.46s">
+    <rect x="444.0" y="360" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="535.0" y="388" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.16em" font-weight="500">N</text>
+    <text x="535.0" y="410" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Native format</text>
+  </g>
+  <g class="stratum stratum-data" style="animation-delay:0.54s">
+    <rect x="634.0" y="360" width="182.0" height="80" rx="3" fill="rgba(78,205,196,0.08)" stroke="rgba(78,205,196,0.32)" stroke-width="1"/>
+    <text x="725.0" y="388" font-family="JetBrains Mono" font-size="11" fill="#4ECDC4" text-anchor="middle" letter-spacing="0.16em" font-weight="500">A</text>
+    <text x="725.0" y="410" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Accessible</text>
+  </g>
+
+  <text x="440" y="480" font-family="Instrument Serif" font-style="italic" font-size="15" fill="#94A3B8" text-anchor="middle">structure makes the agent operational. authority makes it trustworthy.</text>
+<text x="440" y="500" font-family="JetBrains Mono" font-size="9" fill="#475569" text-anchor="middle" letter-spacing="0.14em">— Eric Rhodes, on the Jones piece</text>
+</svg>
+    <p class="strata-stack-cap">three strata · the same substrate, with the layer that decides what state <em>means</em> on top</p>
+  </div>
+
+  <div class="prose" style="margin-top:48px">
+    <p class="rv">The most thoughtful comment on Jones's piece came from Eric Rhodes. He wrote: <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">"Structure makes agents operational. It doesn't necessarily make them trustworthy. What seems to be emerging is a second layer that sits above these systems and governs what the underlying state is allowed to mean."</em></p>
+    <p class="rv">That sentence is the one I'd been trying to write. Coordination substrate makes the agent operational. It can read and write to durable state, hand off cleanly, log what it did.</p>
+    <p class="rv">The agent will then act on it with confidence, because the structure was correct. The only thing wrong was the meaning of what the structure contained.</p>
+    <p class="rv">Documentation has to handle this part of the stack differently than coordination tools do, because for documentation the meaning <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">is</em> the artifact. A policy that doesn't specify its scope clearly will be misapplied. A runbook that omits the failure-mode reasoning will be followed into a wall by someone who didn't have the context the original author was carrying when they wrote it down. When humans were the only consumers of those documents, organizations compensated by hiring senior people who could read between the lines. The policy lawyer who could tell you what the regulator actually meant. The architect who carried the decision history in their head from three jobs ago. Tribal knowledge made underspecified documents work, because the tribe filled in the gaps.</p>
+    <p class="rv">Agents don't have tribes. They consume documents literally and act on them at machine speed. An agent operating on a 60% specified document produces 60% correct work that looks 100% correct, because the prose reads with confidence. The errors compound silently and nobody catches them until something downstream breaks. The Klarna pattern from the canonical knowledge-substrate writeup is the same problem under a different name. Their AI agent resolved 2.3 million conversations and projected $40M in savings. Then customer satisfaction cratered, because the agent was optimizing for speed when the organizational intent was relationship quality. The structure was right. The intent that the structure was supposed to encode was missing.</p>
+    <p class="rv">Specification depth is how that gets fixed. Every document carries a measurable score on how well it specifies its own intent. The score gets recalculated when the document or its dependencies change. It's exposed through the API the same way ownership and lifecycle state are. The agent reads the score before it reads the content. The document tells the agent how much to trust it. That isn't a sixth property bolted onto Jones's five. It's what <em style="color:#E8ECF1;font-family:'Instrument Serif',Georgia,serif;font-size:1.05em">Authoritative</em> actually has to mean when the consumers of the substrate include agents who can't read between the lines.</p>
+    <p class="rv">The Rhodes comment named the layer. The work is making it concrete enough to ship.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- §5 — So what -->
+<section>
+  <div class="section-head rv">
+    <span class="ey">Where this leaves us</span>
+    <h2>So what.</h2>
+    <p class="deck">Coordination tools have nearly finished walking the substrate curve. Documentation is at the start of the same climb.</p>
+  </div>
+
+  <div class="readiness-scale rv" aria-label="A substrate-readiness scale showing where each tool category sits between raw content and full substrate.">
+<svg viewBox="0 0 880 260" preserveAspectRatio="xMidYMid meet" class="readiness-svg" aria-label="A horizontal substrate-readiness scale. Coordination tools (Linear, Jira, Salesforce) cluster near the right at 90 percent. Spreadsheets sit at 50 percent. Email and Chat at 25 percent. Documentation sits at 10 percent — and a curved teal arrow shows the gap it needs to close.">
+  <!-- The gap documentation needs to close -->
+<path class="gap-arrow" d="M 150.0,122 C 432.4,40 432.4,40 714.8,122" stroke="#4ECDC4" stroke-width="1.4" fill="none" stroke-dasharray="280" stroke-dashoffset="280" opacity="0.85"/>
+<path class="gap-arrow-head" d="M 706.8,116 L 714.8,122 L 706.8,126" stroke="#4ECDC4" stroke-width="1.4" fill="none" opacity="0"/>
+<text x="432.4" y="34" font-family="Instrument Serif" font-style="italic" font-size="18" fill="#4ECDC4" text-anchor="middle">the gap</text>
+
+  <!-- Scale baseline -->
+  <line x1="60" y1="130" x2="820" y2="130" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+  <line x1="60.0" y1="124" x2="60.0" y2="136" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <line x1="250.0" y1="124" x2="250.0" y2="136" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <line x1="440.0" y1="124" x2="440.0" y2="136" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <line x1="630.0" y1="124" x2="630.0" y2="136" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+  <line x1="820.0" y1="124" x2="820.0" y2="136" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+
+  <text x="60" y="166" font-family="JetBrains Mono" font-size="10" fill="#475569" letter-spacing="0.14em">RAW CONTENT</text>
+<text x="820" y="166" font-family="JetBrains Mono" font-size="10" fill="#4ECDC4" letter-spacing="0.14em" text-anchor="end">FULL SUBSTRATE</text>
+
+  <!-- Connector lines -->
+  <line x1="136.0" y1="116" x2="136.0" y2="108" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+  <line x1="242.4" y1="144" x2="242.4" y2="186" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+  <line x1="440.0" y1="116" x2="440.0" y2="108" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+  <line x1="698.4" y1="144" x2="698.4" y2="186" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+  <line x1="744.0" y1="116" x2="744.0" y2="108" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+  <line x1="789.6" y1="144" x2="789.6" y2="186" stroke="rgba(255,255,255,0.20)" stroke-width="1"/>
+
+  <!-- Category labels -->
+  <text x="136.0" y="102" font-family="DM Sans" font-size="13" fill="#4ECDC4" text-anchor="middle" font-weight="600">Documentation</text>
+  <text x="136.0" y="84" font-family="JetBrains Mono" font-size="9" fill="#64748B" text-anchor="middle" letter-spacing="0.14em">1/5</text>
+  <text x="242.4" y="194" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Email / Chat</text>
+  <text x="242.4" y="208" font-family="JetBrains Mono" font-size="9" fill="#64748B" text-anchor="middle" letter-spacing="0.14em">1/5</text>
+  <text x="440.0" y="102" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Spreadsheets</text>
+  <text x="440.0" y="84" font-family="JetBrains Mono" font-size="9" fill="#64748B" text-anchor="middle" letter-spacing="0.14em">3/5</text>
+  <text x="698.4" y="194" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Salesforce</text>
+  <text x="698.4" y="208" font-family="JetBrains Mono" font-size="9" fill="#64748B" text-anchor="middle" letter-spacing="0.14em">5/5</text>
+  <text x="744.0" y="102" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Jira</text>
+  <text x="744.0" y="84" font-family="JetBrains Mono" font-size="9" fill="#64748B" text-anchor="middle" letter-spacing="0.14em">5/5</text>
+  <text x="789.6" y="194" font-family="DM Sans" font-size="13" fill="#E8ECF1" text-anchor="middle" font-weight="500">Linear</text>
+  <text x="789.6" y="208" font-family="JetBrains Mono" font-size="9" fill="#64748B" text-anchor="middle" letter-spacing="0.14em">5/5</text>
+
+  <!-- Category dots -->
+  <circle cx="136.0" cy="130" r="14" fill="none" stroke="rgba(78,205,196,0.36)" stroke-width="1"/>
+  <circle class="doc-needle" cx="136.0" cy="130" r="8" fill="#4ECDC4" style="transform-origin:136.0px 130px"/>
+  <circle class="" cx="242.4" cy="130" r="6" fill="#E8ECF1" style="transform-origin:242.4px 130px"/>
+  <circle class="" cx="440.0" cy="130" r="6" fill="#E8ECF1" style="transform-origin:440.0px 130px"/>
+  <circle class="" cx="698.4" cy="130" r="6" fill="#E8ECF1" style="transform-origin:698.4px 130px"/>
+  <circle class="" cx="744.0" cy="130" r="6" fill="#E8ECF1" style="transform-origin:744.0px 130px"/>
+  <circle class="" cx="789.6" cy="130" r="6" fill="#E8ECF1" style="transform-origin:789.6px 130px"/>
+</svg>
+  </div>
+
+  <div class="prose" style="margin-top:48px">
+    <p class="rv">The Jones piece, taken seriously, is the news that knowledge management has a deadline. Coordination tools like Linear, Jira, Salesforce, and ServiceNow are already far along the substrate stack. They score 4 or 5 on the operational diagnostic, and they got there because the structural primitives that solve human asynchronous coordination happen to be the ones agents need. The category is well-positioned for the agent era because it was already well-positioned for asynchronous human work.</p>
+    <p class="rv">In documentation, the picture is different. Every tool in the category scores around 1 of 5 on Jones's diagnostic and a similar score on VANA. There is no thirty-year accumulation of agent-readable structure for the documentation layer to build on, because for most of those thirty years the documentation layer didn't have to be agent-readable. The category is at the start of the curve the coordination tools have nearly finished walking.</p>
+    <p class="rv">That's the bet underneath VanaMD. AI isn't going to replace documentation. Documentation can be rebuilt as substrate the way coordination was rebuilt as substrate, and the rebuild produces something category-defining because almost nobody has even started. The VANA framing names the data layer. Jones's diagnostic names the operational layer. Together they describe what a knowledge tool needs to look like to land where coordination tools are now.</p>
+    <p class="rv">The diagnostic is the thing to take away. Run Jones's five questions on whatever your team uses to capture decisions, document policy, write strategy, and record what you've learned. Run the VANA test alongside it. If your knowledge layer scores below 3 on either lens, the documentation you have today isn't going to carry the agents you'll be running on it tomorrow. Writing well-specified knowledge now is cheap. Retrofitting agent-readable structure onto inherited content sprawl is going to cost more than most teams have on the roadmap.</p>
+    <p class="rv">The boring coordination tools won. The boring documentation is the next category up the curve, and the path is to build it as substrate from the data model up.</p>
+    <p class="rv">That's the work.</p>
+    <p class="rv">This is the problem we're building VanaMD to solve. If these ideas resonate, and you've felt the weight of a knowledge base that's more noise than signal, <a href="mailto:matt.rathbun@gmail.com" style="color:#4ECDC4;text-decoration:none;border-bottom:1px solid rgba(78,205,196,0.3)">we'd love to hear from you</a>.</p>
+  </div>
+</section>
+
+<div class="dv"><div></div></div>
+
+<!-- CLOSING -->
+<section>
+  <div class="closing-block">
+    <span class="ey rv" style="display:inline-block;margin-bottom:24px">Where we go from here</span>
+    <h2 class="rv">Documentation is the next category to climb the substrate stack.</h2>
+    <p class="c-tag rv">VanaMD is the build. The thesis is that knowledge management can move up the same value curve that coordination tools have already finished walking — and that the rebuild produces something category-defining because almost nobody has even started.</p>
+    <a href="mailto:matt.rathbun@gmail.com" class="c-cta rv">Let's talk →</a>
+  </div>
+</section>
+<footer>
+  <a href="/blog" class="back">← All essays</a>
+  <p>VanaMD &middot; Knowledge management built on Git for the AI era</p>
+  <p style="opacity:0.6">Matt Rathbun &middot; 2026</p>
+</footer>
+
+<script>
+  if('IntersectionObserver' in window){
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('v'); obs.unobserve(e.target); }
+      });
+    }, {threshold: 0.1, rootMargin: '0px 0px -40px 0px'});
+    document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+  } else {
+    document.querySelectorAll('.rv').forEach(el => el.classList.add('v'));
+  }
+
+  // Trigger animations for sections that need to wake on intersection
+  if('IntersectionObserver' in window){
+    const animObs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('in-view'); animObs.unobserve(e.target); }
+      });
+    }, {threshold: 0.25});
+    document.querySelectorAll('.concentric, .fmode, .concordance, .scorecard, .strata-stack, .readiness-scale').forEach(el => animObs.observe(el));
+  } else {
+    document.querySelectorAll('.concentric, .fmode, .concordance, .scorecard, .strata-stack, .readiness-scale').forEach(el => el.classList.add('in-view'));
+  }
+</script>
+</body>
+</html>
